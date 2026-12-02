@@ -2,7 +2,7 @@
 
 # Google Provider
 
-**<u>note</u>**: Google services require an API key enabled for _both_ the **Geocoding API** and
+**note**: Google services require an API key enabled for _both_ the **Geocoding API** and
 the **Maps JavaScript API** (more on key configuration below). [Obtain here][1]. For more options and configurations,
 see the [Google Maps developer docs][2].
 

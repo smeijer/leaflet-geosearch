@@ -2,7 +2,7 @@
 
 # Legacy Google Provider
 
-**<u>WARNING</u>: This provider is unsafe to use and should be considered <u>DEPRECATED</u>.
+**WARNING: This provider is unsafe to use and should be considered DEPRECATED.
 It is strongly suggested to use the new [Google Provider][4]. If you're currently migrating from a previous version
 and you still wish to use this provider you should pull in the `LegacyGoogleProvider` class
 and rename your references accordingly.**
