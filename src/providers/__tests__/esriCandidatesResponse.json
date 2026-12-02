@@ -1,0 +1,29 @@
+{
+  "spatialReference": { "wkid": 4326, "latestWkid": 4326 },
+  "candidates": [
+    {
+      "address": "Madurodam",
+      "location": { "x": 4.2989888, "y": 52.0990627 },
+      "score": 100,
+      "attributes": {},
+      "extent": {
+        "xmin": 4.2939888,
+        "ymin": 52.0940627,
+        "xmax": 4.3039888,
+        "ymax": 52.1040627
+      }
+    },
+    {
+      "address": "Madurodam",
+      "location": { "x": 4.2989143, "y": 52.09913 },
+      "score": 100,
+      "attributes": {},
+      "extent": {
+        "xmin": 4.2939143,
+        "ymin": 52.09413,
+        "xmax": 4.3039143,
+        "ymax": 52.10413
+      }
+    }
+  ]
+}

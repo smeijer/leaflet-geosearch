@@ -23,3 +23,9 @@ export { default as JsonProvider } from './provider';
 // for custom formatters: escape what comes from a provider before it goes
 // into html
 export { escapeHtml } from '../domUtils';
+
+export type {
+  EsriProviderOptions,
+  Candidate as EsriCandidate,
+  Suggestion as EsriSuggestion,
+} from './esriProvider';

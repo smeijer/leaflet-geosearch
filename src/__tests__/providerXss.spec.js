@@ -11,6 +11,8 @@ import { answerRequests } from '../../test';
 
 import amap from '../providers/__tests__/amapResponse.json';
 import esri from '../providers/__tests__/esriResponse.json';
+import esriCandidates from '../providers/__tests__/esriCandidatesResponse.json';
+import esriSuggest from '../providers/__tests__/esriSuggestResponse.json';
 import geoapify from '../providers/__tests__/geoapifyResponse.json';
 import google from '../providers/__tests__/googleResponse.json';
 import here from '../providers/__tests__/hereResponse.json';
@@ -228,6 +230,8 @@ describe('every provider, with html in its answer', () => {
   const cases = [
     ['AMapProvider', amap, { params: { key: 'k' } }],
     ['EsriProvider', esri],
+    ['EsriProvider', esriCandidates, { operation: 'findAddressCandidates' }],
+    ['EsriProvider', esriSuggest, { suggest: true }],
     ['GeoapifyProvider', geoapify, { params: { apiKey: 'k' } }],
     ['GeocodeEarthProvider', pelias, { params: { api_key: 'k' } }],
     ['HereProvider', here, { params: { apiKey: 'k' } }],

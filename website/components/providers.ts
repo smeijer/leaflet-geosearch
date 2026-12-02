@@ -27,6 +27,7 @@ const providers = {
   AMap: () => new AMapProvider({ params: { key: process.env.AMAP_API_KEY } }),
   Bing: () => new BingProvider({ params: { key: process.env.BING_API_KEY } }),
   Esri: () => new EsriProvider(),
+  EsriSuggest: () => new EsriProvider({ suggest: true }),
   GeoApiFr: () => new GeoApiFrProvider(),
   Geoapify: () =>
     new GeoapifyProvider({ params: { apiKey: process.env.GEOAPIFY_API_KEY } }),
