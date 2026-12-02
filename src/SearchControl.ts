@@ -136,6 +136,29 @@ function hasPosition(result?: SearchResult): result is SearchResult {
   return !!result && Number.isFinite(result.x) && Number.isFinite(result.y);
 }
 
+// the public Nominatim server doesn't allow search as you type (#430). The
+// warning shows once per page, it doesn't change what the control does
+const NOMINATIM = 'https://nominatim.openstreetmap.org/';
+let warnedNominatim = false;
+
+function warnNominatimAutoComplete(choices: ProviderChoice[]) {
+  const usesNominatim = choices.some(({ provider }) => {
+    const { searchUrl } = provider as { searchUrl?: unknown };
+    return typeof searchUrl === 'string' && searchUrl.indexOf(NOMINATIM) === 0;
+  });
+
+  if (usesNominatim && !warnedNominatim) {
+    warnedNominatim = true;
+    console.warn(
+      'leaflet-geosearch: the public Nominatim server does not allow search ' +
+        'as you type (https://operations.osmfoundation.org/policies/nominatim/). ' +
+        'Set autoComplete: false, or use PhotonProvider or your own Nominatim ' +
+        'server for autocomplete. See ' +
+        'https://leaflet-geosearch.meijer.works/providers/openstreetmap#usage-policy',
+    );
+  }
+}
+
 const UNINITIALIZED_ERR =
   'Leaflet must be loaded before instantiating the GeoSearch control';
 
@@ -469,6 +492,9 @@ const Control: SearchControl = {
       label,
       provider,
     }));
+    if (this.options.autoComplete) {
+      warnNominatimAutoComplete(choices);
+    }
     this.sources = new WeakMap();
     this.selection =
       this.choices.length > 1 && this.options.allProvidersLabel !== false

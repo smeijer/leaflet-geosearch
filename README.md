@@ -322,6 +322,12 @@ new GeoSearchControl({
 }).addTo(map);
 ```
 
+The public Nominatim server (the default of `OpenStreetMapProvider`) doesn't
+allow search as you type. With `autoComplete` on, the control logs a warning
+for it in the console, once per page. Use `autoComplete: false`, your own
+Nominatim server, or a provider made for it like `PhotonProvider`. See
+[the usage policy](https://leaflet-geosearch.meijer.works/providers/openstreetmap#usage-policy).
+
 **Show result**
 
 There are a number of options to adjust the way results are visualized.
