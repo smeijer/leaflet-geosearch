@@ -30,6 +30,8 @@ The public Nominatim server (`nominatim.openstreetmap.org`) is free, but it has 
 - search-as-you-type is not allowed on the public server, and it doesn't work well anyway, because Nominatim can't search partial words. Turn off `autoComplete` on the control, or run your own Nominatim, or use another provider for autocomplete.
 - keep the number of requests low. The control can help with `minQueryLength`, `autoCompleteDelay` and `cacheSize`.
 
+When a control uses the public server with `autoComplete` on (the default), it logs a warning in the browser console, once per page. Nothing else changes, the control still searches as you type. The warning goes away with `autoComplete: false`, with your own Nominatim server (`searchUrl`), or with another provider like [Photon](/providers/photon).
+
 The `email` parameter is not a login and doesn't give you more requests. It lets the Nominatim admins tell your (small) traffic apart from scrapers they need to block.
 
 ```js

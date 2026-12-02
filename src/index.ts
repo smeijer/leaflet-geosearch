@@ -34,3 +34,10 @@ export type {
   SearchControlLabels,
   SelectedProvider,
 } from './SearchControl';
+
+// raw results of the Esri operations, e.g. new EsriProvider<EsriCandidate>()
+export type {
+  EsriProviderOptions,
+  Candidate as EsriCandidate,
+  Suggestion as EsriSuggestion,
+} from './providers/esriProvider';
