@@ -6,12 +6,12 @@
 <link rel="preconnect" href="https://tile.openstreetmap.org">
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/static/css/styles.8d421be36b.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-4b38a6f8b3a6.ea8b4d56a7.js" as="script">
+<link rel="preload" href="/static/js/async/route-4b38a6f8b3a6.40213e0bf3.js" as="script">
 <script defer src="/static/js/styles.1b13bfbb3f.js"></script>
 <script defer src="/static/js/lib-react.63e35db6d9.js"></script>
 <script defer src="/static/js/lib-router.99cff06d88.js"></script>
 <script defer src="/static/js/n.529474df67.js"></script>
-<script defer src="/static/js/index.538a4df727.js"></script>
+<script defer src="/static/js/index.36ca5ab2e7.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.1.5">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -46,6 +46,7 @@
 <li>search-as-you-type is not allowed on the public server, and it doesn&#x27;t work well anyway, because Nominatim can&#x27;t search partial words. Turn off <code>autoComplete</code> on the control, or run your own Nominatim, or use another provider for autocomplete.</li>
 <li>keep the number of requests low. The control can help with <code>minQueryLength</code>, <code>autoCompleteDelay</code> and <code>cacheSize</code>.</li>
 </ul>
+<p>When a control uses the public server with <code>autoComplete</code> on (the default), it logs a warning in the browser console, once per page. Nothing else changes, the control still searches as you type. The warning goes away with <code>autoComplete: false</code>, with your own Nominatim server (<code>searchUrl</code>), or with another provider like <a href="/providers/photon" class="rp-link">Photon</a>.</p>
 <p>The <code>email</code> parameter is not a login and doesn&#x27;t give you more requests. It lets the Nominatim admins tell your (small) traffic apart from scrapers they need to block.</p>
 <div class="rp-codeblock language-js"><div class="rp-codeblock__content rp-codeblock__content--wrap-code"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="js"><code><span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> provider</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-keyword)"> new</span><span style="color:var(--shiki-token-function)"> OpenStreetMapProvider</span><span style="color:var(--shiki-foreground)">({</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  params</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
