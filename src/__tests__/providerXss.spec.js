@@ -17,6 +17,7 @@ import geoapify from '../providers/__tests__/geoapifyResponse.json';
 import google from '../providers/__tests__/googleResponse.json';
 import here from '../providers/__tests__/hereResponse.json';
 import locationiq from '../providers/__tests__/locationiqResponse.json';
+import mapricot from '../providers/__tests__/mapricotAutocompleteResponse.json';
 import openGeocoding from '../providers/__tests__/openGeocodingAutocompleteResponse.json';
 import opencage from '../providers/__tests__/opencageResponse.json';
 import openstreetmap from '../providers/__tests__/openstreetmapResponse.json';
@@ -237,6 +238,7 @@ describe('every provider, with html in its answer', () => {
     ['HereProvider', here, { params: { apiKey: 'k' } }],
     ['LegacyGoogleProvider', google, { params: { key: 'k' } }],
     ['LocationIQProvider', locationiq, { params: { key: 'k' } }],
+    ['MapricotProvider', mapricot, { apiKey: 'k' }],
     ['OpenCageProvider', opencage, { params: { key: 'k' } }],
     ['OpenGeocodingProvider', openGeocoding, { apiKey: 'k' }],
     ['OpenStreetMapProvider', openstreetmap],

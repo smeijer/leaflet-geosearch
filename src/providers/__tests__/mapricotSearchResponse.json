@@ -1,0 +1,30 @@
+{
+  "attribution": [
+    {
+      "source": "openaddresses",
+      "text": "OpenAddresses",
+      "url": "https://openaddresses.io"
+    }
+  ],
+  "results": [
+    {
+      "id": "mp_b3BlbmFkZHJlc3NlczphZGRyZXNzOnVzL29yL3N0YXRld2lkZS1hZGRyZXNzZXMtc3RhdGU6YzFmZTc1NGZhZTk4ZTQxYw",
+      "type": "address",
+      "name": "128 SW 3rd Avenue",
+      "label": "128 SW 3rd Avenue, Portland, OR, USA",
+      "lat": 45.521789,
+      "lon": -122.673448,
+      "address": {
+        "houseNumber": "128",
+        "street": "SW 3rd Avenue",
+        "postalCode": "97204",
+        "locality": "Portland",
+        "region": "Oregon",
+        "regionCode": "OR",
+        "country": "United States",
+        "countryCode": "US"
+      },
+      "source": "openaddresses"
+    }
+  ]
+}
