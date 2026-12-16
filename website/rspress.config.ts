@@ -38,6 +38,10 @@ const define = Object.fromEntries(
   }),
 );
 
+define['process.env.MAPRICOT_BROWSER_API_KEY'] = JSON.stringify(
+  process.env.MAPRICOT_BROWSER_API_KEY ?? '',
+);
+
 // the old docs served every page at /page/ (and redirected /page there), so
 // that's what search engines and other sites link to. a copy of each page at
 // page/index.html keeps those links working

@@ -1,0 +1,31 @@
+{
+  "attribution": [
+    {
+      "source": "openaddresses",
+      "text": "OpenAddresses",
+      "url": "https://openaddresses.io"
+    }
+  ],
+  "results": [
+    {
+      "id": "mp_b3BlbmFkZHJlc3NlczphZGRyZXNzOnVzL29yL3BvcnRsYW5kLWFkZHJlc3Nlcy1jaXR5OmFmYzNlNjZjNzM4NjJlMDM",
+      "type": "address",
+      "name": "132 SW 3rd Avenue",
+      "label": "132 SW 3rd Avenue, Portland, OR, USA",
+      "lat": 45.521736,
+      "lon": -122.673276,
+      "address": {
+        "houseNumber": "132",
+        "street": "SW 3rd Avenue",
+        "postalCode": "97204",
+        "locality": "Portland",
+        "region": "Oregon",
+        "regionCode": "OR",
+        "country": "United States",
+        "countryCode": "US"
+      },
+      "distanceMeters": 4,
+      "source": "openaddresses"
+    }
+  ]
+}

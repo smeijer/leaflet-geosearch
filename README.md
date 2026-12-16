@@ -80,6 +80,7 @@ The control comes with a number of default providers:
 - [Google]
 - [Here]
 - [LocationIQ]
+- [Mapricot](https://mapricot.com/docs/geocoding/)
 - [OpenCage]
 - [OpenGeocoding]
 - [OpenStreetMap]
@@ -180,7 +181,7 @@ use your debugger)
 # Providers
 
 When `OpenStreetMap` does not match your needs; you can also choose to use the
-`Bing`, `Esri`, `Geocode Earth`, `Google`, `Here`, `LocationIQ`, `OpenCage`, `OpenGeocoding`, `Pelias` or `Photon` providers. Most of those providers do however require API
+`Bing`, `Esri`, `Geocode Earth`, `Google`, `Here`, `LocationIQ`, `Mapricot`, `OpenCage`, `OpenGeocoding`, `Pelias` or `Photon` providers. Most of those providers do however require API
 keys. See the documentation pages on the relevant organisations on how to obtain
 these keys.
 

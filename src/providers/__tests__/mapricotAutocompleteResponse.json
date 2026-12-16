@@ -1,0 +1,41 @@
+{
+  "attribution": [
+    {
+      "source": "openstreetmap",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "source": "overture",
+      "text": "Overture Maps Foundation",
+      "url": "https://docs.overturemaps.org/attribution/"
+    }
+  ],
+  "results": [
+    {
+      "id": "mp_b3BlbnN0cmVldG1hcDp2ZW51ZTpub2RlLzExOTg2MjI2NjYw",
+      "type": "venue",
+      "name": "Stumptown Coffee Roasters",
+      "label": "Stumptown Coffee Roasters, Portland, OR, USA",
+      "lat": 45.521399,
+      "lon": -122.682775,
+      "address": {
+        "houseNumber": "1140",
+        "street": "SW Washington Street",
+        "postalCode": "97205",
+        "locality": "Portland",
+        "region": "Oregon",
+        "regionCode": "OR",
+        "country": "United States",
+        "countryCode": "US"
+      },
+      "phones": ["+18557113385"],
+      "websites": ["https://www.stumptowncoffee.com/"],
+      "socials": ["https://www.facebook.com/101756938760610"],
+      "brand": "Stumptown Coffee Roasters",
+      "openingHours": "Mo-Fr 06:30-17:00; Sa,Su 07:00-17:00",
+      "distanceMeters": 267,
+      "source": "openstreetmap"
+    }
+  ]
+}

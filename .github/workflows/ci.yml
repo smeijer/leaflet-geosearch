@@ -339,6 +339,7 @@ jobs:
           HERE_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.HERE_API_KEY || '' }}
           LOCATIONIQ_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.LOCATIONIQ_API_KEY || '' }}
           MAPBOX_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.MAPBOX_API_KEY || '' }}
+          MAPRICOT_BROWSER_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.MAPRICOT_BROWSER_API_KEY || '' }}
           OPENCAGE_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.OPENCAGE_API_KEY || '' }}
           OPENGEOCODING_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.OPENGEOCODING_API_KEY || '' }}
 
