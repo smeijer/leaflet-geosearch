@@ -1339,6 +1339,49 @@ map.addControl(
 
 
 ---
+url: /providers/mapricot.md
+---
+
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Mapricot Provider
+
+[Mapricot](https://mapricot.com) provides address and place search, autocomplete, and reverse geocoding on open data. [Create an API key](https://mapricot.com/docs/api-keys/) with the Geocoding product. For a web page, use a browser key restricted to your site's origins; never embed a server key in client code. The key is sent in the Authorization header, not the URL.
+
+
+```js
+import { GeoSearchControl, MapricotProvider } from 'leaflet-geosearch';
+
+const provider = new MapricotProvider({
+  apiKey: '__YOUR_MAPRICOT_BROWSER_KEY__',
+});
+
+map.addControl(new GeoSearchControl({ provider, style: 'bar' }));
+```
+
+By default, searches use the autocomplete endpoint, which returns coordinates with each suggestion. Set `autocomplete: false` to use the forward search endpoint instead. Reverse geocoding is supported through `provider.reverse({ lat, lng })`. Completed requests, including autocomplete, count towards your API allowance.
+
+## Optional parameters
+
+```js
+const provider = new MapricotProvider({
+  apiKey: '__YOUR_MAPRICOT_BROWSER_KEY__',
+  params: {
+    country: 'US,CA',
+    limit: 5,
+    focus: '45.52,-122.68',
+    lang: 'en',
+  },
+});
+```
+
+`country` and `focus` apply to text searches only; `limit` and `lang` also apply to reverse geocoding. See the [geocoding API documentation](https://mapricot.com/docs/geocoding/) for supported parameters.
+
+Each result preserves the API's original result fields and response-level data credits in `raw.attribution`. When displaying results, give the required [data attribution](https://mapricot.com/docs/attribution/). The demo uses OpenStreetMap tiles; geocoding data may come from additional sources as listed on that attribution page.
+
+
+
+---
 url: /providers/opencage.md
 ---
 
@@ -2187,7 +2230,7 @@ console.log(
 }
 ```
 
-OpenStreetMap, LocationIQ, CivilDefenseMap, Photon, Pelias, Geocode Earth, Geoapify, GeoApiFr and PdokNl support it. The other providers reject with "This provider does not support reverse geocoding".
+OpenStreetMap, LocationIQ, CivilDefenseMap, Photon, Pelias, Geocode Earth, Geoapify, GeoApiFr, Mapricot, OpenGeocoding and PdokNl support it. The other providers reject with "This provider does not support reverse geocoding".
 
 `leaflet-geosearch` imports Leaflet, which only runs in a browser. For server-side rendering (Next.js, Nuxt, ...), import the providers from `leaflet-geosearch/providers`. It has the same providers and doesn't import Leaflet:
 
