@@ -71,18 +71,26 @@ export default class OpenStreetMapProvider extends AbstractProvider<
   }
 
   parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    const records = Array.isArray(response.data)
-      ? response.data
-      : [response.data];
+    const data = response.data as RawResult[] | RawResult | { error?: string };
+
+    // Nominatim answers a reverse lookup with no place as
+    // `{ error: 'Unable to geocode' }`, like LocationIQ does
+    if (!Array.isArray(data) && data && 'error' in data && data.error) {
+      return [];
+    }
+
+    const records = Array.isArray(data) ? data : [data as RawResult];
 
     return records.map((r) => ({
       x: Number(r.lon),
       y: Number(r.lat),
       label: r.display_name,
-      bounds: [
-        [parseFloat(r.boundingbox[0]), parseFloat(r.boundingbox[2])], // s, w
-        [parseFloat(r.boundingbox[1]), parseFloat(r.boundingbox[3])], // n, e
-      ],
+      bounds: r.boundingbox
+        ? [
+            [parseFloat(r.boundingbox[0]), parseFloat(r.boundingbox[2])], // s, w
+            [parseFloat(r.boundingbox[1]), parseFloat(r.boundingbox[3])], // n, e
+          ]
+        : null,
       raw: r,
     }));
   }
