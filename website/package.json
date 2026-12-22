@@ -8,10 +8,15 @@
     "preview": "rspress preview"
   },
   "dependencies": {
-    "@rspress/core": "~2.1.5",
-    "@shikijs/transformers": "~4.6.0",
+    "@rspress/core": "~2.2.0",
+    "@shikijs/transformers": "~4.7.0",
     "leaflet": "^1.9.4",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "overrides": {
+    "unhead": {
+      "parse5": "^8.1.1"
+    }
   }
 }
