@@ -6,6 +6,7 @@
 For more options and configurations, see the [Geoapify developer docs][2].
 
 
+
 ```js
 import { GeoapifyProvider } from 'leaflet-geosearch';
 

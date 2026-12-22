@@ -7,6 +7,7 @@
 Suggestions while typing come from the autocomplete endpoint and don't count as requests. They have no coordinates, so picking one looks it up by its id, and that counts as one request. Reverse geocoding counts as one request too. See the [API docs][2].
 
 
+
 ```js
 import { OpenGeocodingProvider } from 'leaflet-geosearch';
 

@@ -9,6 +9,7 @@ It comes with providers for [OpenStreetMap](/providers/openstreetmap.md), [Googl
 Although this project is named `leaflet-geosearch`, the providers also work without Leaflet, for example to look up addresses in a form. Import them from `leaflet-geosearch/providers` when Leaflet isn't available, like during server-side rendering (see [Usage](/usage.md)).
 
 
+
 ## Installation
 
 
@@ -32,6 +33,11 @@ bun add leaflet-geosearch
 deno add npm:leaflet-geosearch
 ```
 
+```sh [vlt]
+vlt install leaflet-geosearch
+```
+
+
 Include the CSS file somewhere. Where you do this depends a bit on your build pipeline.
 
 ```js
@@ -42,10 +48,10 @@ import 'node_modules/leaflet-geosearch/dist/geosearch.css';
 
 To load `leaflet-geosearch` from a CDN instead of using a bundler, use [jsDelivr](https://www.jsdelivr.com/package/npm/leaflet-geosearch) or [unpkg](https://unpkg.com/leaflet-geosearch/). Both serve the files from the npm package:
 
-| File                       | Use                                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------------------- |
-| `dist/geosearch.css`       | The styles of the control.                                                                      |
-| `dist/bundle.min.js`       | For a `<script>` tag. Sets `window.GeoSearch`. `dist/geosearch.umd.js` is the same file.        |
+| File | Use |
+| - | - |
+| `dist/geosearch.css` | The styles of the control. |
+| `dist/bundle.min.js` | For a `<script>` tag. Sets `window.GeoSearch`. `dist/geosearch.umd.js` is the same file. |
 | `dist/geosearch.module.js` | An ES module for `<script type="module">`. It imports `leaflet`, see [ES modules](#es-modules). |
 
 Pin the major version, like `@5` below, instead of `@latest`. A new major version can have breaking changes, and with `@latest` your page would get it without notice.
@@ -62,6 +68,7 @@ Include the CSS file in the `head` section of your page, and the JavaScript file
 <link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@5/dist/geosearch.css" />
 <script src="https://unpkg.com/leaflet-geosearch@5/dist/bundle.min.js"></script>
 ```
+
 
 For Leaflet 2, load its `leaflet-global.js` first, see [Leaflet 2](/usage.md#leaflet-2).
 

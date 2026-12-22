@@ -5,6 +5,7 @@
 For more options and configurations, see the [PDOK Locatieserver][1].
 
 
+
 ```js
 import { PdokNlProvider } from 'leaflet-geosearch';
 

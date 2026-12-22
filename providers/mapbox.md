@@ -6,6 +6,7 @@
 For more options and configurations, see the [MapBox developer docs on the Search API][2].
 
 
+
 ```js
 import { MapBoxProvider } from 'leaflet-geosearch';
 

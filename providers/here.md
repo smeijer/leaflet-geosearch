@@ -6,6 +6,7 @@
 For more options and configurations, see the [Here developer docs][2].
 
 
+
 ```js
 import { HereProvider } from 'leaflet-geosearch';
 

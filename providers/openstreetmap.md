@@ -5,6 +5,7 @@
 For more options and configurations, see the [OpenStreetMap Nominatim wiki][1].
 
 
+
 ```js
 import { OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -68,6 +69,7 @@ const provider = new OpenStreetMapProvider({
 ## Limiting the results to an area
 
 Nominatim can leave out results outside an area. With `countrycodes` it only searches the given countries ([ISO 3166-1 alpha-2][4] codes). With `viewbox` and `bounded: 1` it only searches inside a box, given as `west,north,east,south` (longitude, latitude):
+
 
 
 ```js

@@ -5,6 +5,7 @@
 To show the search control on your leaflet map, add the `SearchControl` to the leaflet map
 
 
+
 ```js
 import { SearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -17,6 +18,7 @@ map.addControl(searchControl);
 ```
 
 ## Style
+
 
 
 ```js
@@ -35,6 +37,7 @@ map.addControl(searchControl);
 ## Message if address not found
 
 
+
 ```js
 import { SearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -50,6 +53,7 @@ map.addControl(searchControl);
 ## Multiple providers
 
 With `providers` instead of `provider`, a select left of the input lets the user pick the provider to search with, or search all of them at once. In that case every suggestion shows the name of its provider. Picking another provider searches the typed text again.
+
 
 
 ```js
@@ -82,6 +86,7 @@ The labels are only shown to the user, so they can be in any language. When one 
 For the same number from each provider, set `maxSuggestions` to a multiple of the number of providers:
 
 
+
 ```js
 const searchControl = new SearchControl({
   providers: [
@@ -98,6 +103,7 @@ A provider with fewer results leaves its turns to the others. With a single prov
 ### Falling back to another provider
 
 `fallback` searches the next provider in the list when the selected one fails (`'error'`), or also when it finds nothing (`'empty'`). With the select hidden, the user sees a single search box that keeps working when the first provider is down:
+
 
 
 ```js
@@ -132,6 +138,7 @@ map.on('geosearch/providerchange', ({ provider }) => {
 Results with bounds (most OpenStreetMap results) are fitted into the map, results without bounds are shown at `zoomLevel`. `zoomToBounds: false` shows every result at `zoomLevel`, `fitBoundsOptions` goes to Leaflet's `fitBounds`.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -145,6 +152,7 @@ const searchControl = new SearchControl({
 `flyTo: true` flies to the result with Leaflet's `flyTo` and `flyToBounds` instead of jumping there. An object is passed to them, so `{ duration: 1.5 }` sets how long the flight takes. The zoom options above still apply, and `animateZoom: false` turns the animation off for both.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -155,6 +163,7 @@ const searchControl = new SearchControl({
 ## Address of a dragged marker
 
 With a draggable marker and `reverseOnDragEnd: true`, dropping the marker looks up the address at its new position. The provider that found the result is asked, so it has to support [reverse geocoding](/usage.md#reverse-geocoding). The popup shows the new address, and with `keepResult` the input does too. Drag the marker after a search:
+
 
 
 ```js
@@ -175,6 +184,7 @@ map.on('geosearch/marker/reverse', ({ location }) => {
 With the control in a bottom corner of the map, the result list would open below the input, outside the map. `resultListPosition: 'above'` opens it above the input, `'auto'` does so when `position` is `bottomleft` or `bottomright`, for the button style. The bar is always at the top, so it keeps the list below. The default is `'below'`.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -187,6 +197,7 @@ const searchControl = new SearchControl({
 ## Popup
 
 The marker of a result gets a popup with its label. `popupOptions` goes to Leaflet's `bindPopup`, `popupFormat` sets the content and `showPopup` opens it right away:
+
 
 
 ```js
@@ -203,6 +214,7 @@ When the control moves the map to the result (`updateMap`), the popup opens righ
 `markerPopup: false` leaves the popup out, for example for a draggable marker that you handle yourself:
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -214,6 +226,7 @@ const searchControl = new SearchControl({
 ## Theme
 
 `theme: 'dark'` gives the control dark colors, `'auto'` follows the color scheme of the system. The default `'light'` and `'dark'` stay the same whatever the system uses.
+
 
 
 ```js
@@ -242,6 +255,7 @@ The variables are `--geosearch-background`, `--geosearch-text`, `--geosearch-str
 `searchIcon` replaces the magnifying glass of the search button with your own html, like an svg. With `currentColor` it follows the theme. It is put into the page as html, so only pass markup you wrote yourself. `resetButton` is the text of the button that clears the search (`×` by default), and is always set as text.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -262,11 +276,11 @@ The labels come from the provider, and the control can't know what a provider se
 
 Some options are put into the page as html, on purpose:
 
-| Option                                       | Put in as                                        |
-| -------------------------------------------- | ------------------------------------------------ |
-| `resultFormat`, `popupFormat`                | html: escape the parts that come from the result |
-| `notFoundMessage` (also through `setLabels`) | html                                             |
-| `searchIcon`                                 | html                                             |
+| Option | Put in as |
+| - | - |
+| `resultFormat`, `popupFormat` | html: escape the parts that come from the result |
+| `notFoundMessage` (also through `setLabels`) | html |
+| `searchIcon` | html |
 
 Only pass markup you wrote yourself to these, never text from users or from a provider without escaping it. `escapeHtml` is exported for that, also from `leaflet-geosearch/providers`:
 
@@ -285,13 +299,13 @@ API keys used in the browser can always be seen. Restrict them to your domain in
 
 ## Methods
 
-| Method                                                                                                  | What it does                                                                                       |
-| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `open()`, `close()`                                                                                     | Opens or closes the search box (`button` style). `close` also clears it unless `keepResult` is on. |
-| `reset()`                                                                                               | Clears the input, the suggestions and the markers, and drops a running search.                     |
-| `setQuery(text)`                                                                                        | Puts text into the input without searching.                                                        |
-| `setLabels(labels)`                                                                                     | Changes the texts: `searchLabel`, `clearSearchLabel`, `notFoundMessage` and `providerSelectLabel`. |
-| `selectProvider(index)`, `getSelectedProvider()`, `getProviders()`, `setProviderSelectVisible(visible)` | See [Multiple providers](#multiple-providers).                                                     |
+| Method | What it does |
+| - | - |
+| `open()`, `close()` | Opens or closes the search box (`button` style). `close` also clears it unless `keepResult` is on. |
+| `reset()` | Clears the input, the suggestions and the markers, and drops a running search. |
+| `setQuery(text)` | Puts text into the input without searching. |
+| `setLabels(labels)` | Changes the texts: `searchLabel`, `clearSearchLabel`, `notFoundMessage` and `providerSelectLabel`. |
+| `selectProvider(index)`, `getSelectedProvider()`, `getProviders()`, `setProviderSelectVisible(visible)` | See [Multiple providers](#multiple-providers). |
 
 For example, a map in a dialog that should start empty each time, with texts from your translations:
 
@@ -312,8 +326,8 @@ i18n.on('languageChanged', () => {
 ## Options
 
 | Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `provider` or `providers` * | `Provider` or `{ label, provider }[]` |  | One of the two: the provider to search with, or several to choose from ([see above](#multiple-providers)). |
+| - | - | - | - |
+| `provider` or `providers` * | `Provider` or `{ label, provider }[]` | | One of the two: the provider to search with, or several to choose from ([see above](#multiple-providers)). |
 | `showProviderSelect` | `boolean` | `true` | Show the provider select (with more than one provider). |
 | `allProvidersLabel` | `string \| false` | `'All'` | The select option that searches all providers. `false` leaves it out. |
 | `providerSelectLabel` | `string` | `'Search with'` | Accessible name of the provider select. |
@@ -359,14 +373,14 @@ i18n.on('languageChanged', () => {
 
 ## Events
 
-| Event                          | Payload                                         | When                                                            |
-| ------------------------------ | ----------------------------------------------- | --------------------------------------------------------------- |
-| `geosearch/beforeshowlocation` | `{ location, query, provider, preventDefault }` | A result is about to be shown.                                  |
-| `geosearch/showlocation`       | `{ location, marker, provider }`                | A result is shown on the map.                                   |
-| `geosearch/marker/dragend`     | `{ location, event }`                           | A draggable result marker was moved.                            |
-| `geosearch/marker/reverse`     | `{ location, marker, provider }`                | The address of a dropped marker was found (`reverseOnDragEnd`). |
-| `geosearch/error`              | `{ error, query, source, provider }`            | A search failed. `source` is `'autocomplete'` or `'submit'`.    |
-| `geosearch/providerchange`     | `{ provider, providers }`                       | Another provider was picked, by the user or `selectProvider`.   |
+| Event | Payload | When |
+| - | - | - |
+| `geosearch/beforeshowlocation` | `{ location, query, provider, preventDefault }` | A result is about to be shown. |
+| `geosearch/showlocation` | `{ location, marker, provider }` | A result is shown on the map. |
+| `geosearch/marker/dragend` | `{ location, event }` | A draggable result marker was moved. |
+| `geosearch/marker/reverse` | `{ location, marker, provider }` | The address of a dropped marker was found (`reverseOnDragEnd`). |
+| `geosearch/error` | `{ error, query, source, provider }` | A search failed. `source` is `'autocomplete'` or `'submit'`. |
+| `geosearch/providerchange` | `{ provider, providers }` | Another provider was picked, by the user or `selectProvider`. |
 
 ### geosearch/beforeshowlocation
 

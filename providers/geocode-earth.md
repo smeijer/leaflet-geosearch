@@ -9,6 +9,7 @@ Geocode Earth is a hosted version of Pelias run by the core maintainers of the F
 For more options and configurations, see the [documentation][2].
 
 
+
 ```js
 import { GeocodeEarthProvider } from 'leaflet-geosearch';
 

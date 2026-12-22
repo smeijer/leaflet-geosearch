@@ -6,6 +6,7 @@
 For more options and configurations, see the [AMap developer docs][2].
 
 
+
 ```js
 import { AMapProvider } from 'leaflet-geosearch';
 

@@ -7,6 +7,7 @@
 The public server at `photon.komoot.io` is free for reasonable use, without guarantees. For heavy traffic, run your own server and point the provider to it with `host`.
 
 
+
 ```js
 import { PhotonProvider } from 'leaflet-geosearch';
 

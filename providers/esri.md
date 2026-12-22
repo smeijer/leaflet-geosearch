@@ -5,6 +5,7 @@
 For more options and configurations, see the [ArcGIS developer docs][1].
 
 
+
 ```js
 import { EsriProvider } from 'leaflet-geosearch';
 
@@ -48,6 +49,7 @@ const provider = new EsriProvider<EsriCandidate>({
 ## Suggestions while typing
 
 With `suggest: true`, the suggestions in the list come from the `suggest` operation, which is made for search as you type and also finds partial words. A suggestion has no coordinates yet. The picked one is looked up with `findAddressCandidates` and its `magicKey`, so a search costs one extra request when it's picked, not one per key press. Enter on typed text looks up the first suggestion.
+
 
 
 ```js

@@ -6,6 +6,7 @@
 For more options and configurations, see the [OpenCage developer docs][2].
 
 
+
 ```js
 import { OpenCageProvider } from 'leaflet-geosearch';
 

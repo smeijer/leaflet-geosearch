@@ -9,6 +9,7 @@ There are two ways in which `leaflet-geosearch` can be used. Direct usage, for e
 All providers can be used without leaflet. You might want to bind them to a form;
 
 
+
 ```js
 import { OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -50,6 +51,7 @@ import { OpenStreetMapProvider } from 'leaflet-geosearch/providers';
 Or add the `GeoSearchControl` to the leaflet map instance, to render a search control on your map;
 
 See [Leaflet Control](/leaflet-control.md) for more info about the the options this control provides.
+
 
 
 ```js

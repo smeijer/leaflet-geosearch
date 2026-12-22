@@ -7,6 +7,7 @@ the **Maps JavaScript API** (more on key configuration below). [Obtain here][1].
 see the [Google Maps developer docs][2].
 
 
+
 ```js
 import { GoogleProvider } from 'leaflet-geosearch';
 

@@ -11,6 +11,7 @@ and rename your references accordingly.**
 For more options and configurations, see the [Google Maps developer docs][2].
 
 
+
 ```js
 import { LegacyGoogleProvider } from 'leaflet-geosearch';
 

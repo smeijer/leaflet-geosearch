@@ -13,6 +13,7 @@ See the [Pelias documentation][2] for more detailed information about the availa
 Looking for a hosted version of Pelias? check out the Geocode Earth provider.
 
 
+
 ```js
 import { PeliasProvider } from 'leaflet-geosearch';
 

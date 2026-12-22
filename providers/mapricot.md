@@ -5,6 +5,7 @@
 [Mapricot](https://mapricot.com) provides address and place search, autocomplete, and reverse geocoding on open data. [Create an API key](https://mapricot.com/docs/api-keys/) with the Geocoding product. For a web page, use a browser key restricted to your site's origins; never embed a server key in client code. The key is sent in the Authorization header, not the URL.
 
 
+
 ```js
 import { GeoSearchControl, MapricotProvider } from 'leaflet-geosearch';
 

@@ -6,6 +6,7 @@
 For more options and configurations, see the [LocationIQ developer docs][2].
 
 
+
 ```js
 import { LocationIQProvider } from 'leaflet-geosearch';
 

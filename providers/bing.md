@@ -6,6 +6,7 @@
 For more options and configurations, see the [Microsoft developer docs][2].
 
 
+
 ```js
 import { BingProvider } from 'leaflet-geosearch';
 

@@ -13,6 +13,7 @@ It comes with providers for [OpenStreetMap](/providers/openstreetmap.md), [Googl
 Although this project is named `leaflet-geosearch`, the providers also work without Leaflet, for example to look up addresses in a form. Import them from `leaflet-geosearch/providers` when Leaflet isn't available, like during server-side rendering (see [Usage](/usage.md)).
 
 
+
 ## Installation
 
 
@@ -36,6 +37,11 @@ bun add leaflet-geosearch
 deno add npm:leaflet-geosearch
 ```
 
+```sh [vlt]
+vlt install leaflet-geosearch
+```
+
+
 Include the CSS file somewhere. Where you do this depends a bit on your build pipeline.
 
 ```js
@@ -46,10 +52,10 @@ import 'node_modules/leaflet-geosearch/dist/geosearch.css';
 
 To load `leaflet-geosearch` from a CDN instead of using a bundler, use [jsDelivr](https://www.jsdelivr.com/package/npm/leaflet-geosearch) or [unpkg](https://unpkg.com/leaflet-geosearch/). Both serve the files from the npm package:
 
-| File                       | Use                                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------------------- |
-| `dist/geosearch.css`       | The styles of the control.                                                                      |
-| `dist/bundle.min.js`       | For a `<script>` tag. Sets `window.GeoSearch`. `dist/geosearch.umd.js` is the same file.        |
+| File | Use |
+| - | - |
+| `dist/geosearch.css` | The styles of the control. |
+| `dist/bundle.min.js` | For a `<script>` tag. Sets `window.GeoSearch`. `dist/geosearch.umd.js` is the same file. |
 | `dist/geosearch.module.js` | An ES module for `<script type="module">`. It imports `leaflet`, see [ES modules](#es-modules). |
 
 Pin the major version, like `@5` below, instead of `@latest`. A new major version can have breaking changes, and with `@latest` your page would get it without notice.
@@ -66,6 +72,7 @@ Include the CSS file in the `head` section of your page, and the JavaScript file
 <link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@5/dist/geosearch.css" />
 <script src="https://unpkg.com/leaflet-geosearch@5/dist/bundle.min.js"></script>
 ```
+
 
 For Leaflet 2, load its `leaflet-global.js` first, see [Leaflet 2](/usage.md#leaflet-2).
 
@@ -175,6 +182,7 @@ url: /leaflet-control.md
 To show the search control on your leaflet map, add the `SearchControl` to the leaflet map
 
 
+
 ```js
 import { SearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -187,6 +195,7 @@ map.addControl(searchControl);
 ```
 
 ## Style
+
 
 
 ```js
@@ -205,6 +214,7 @@ map.addControl(searchControl);
 ## Message if address not found
 
 
+
 ```js
 import { SearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -220,6 +230,7 @@ map.addControl(searchControl);
 ## Multiple providers
 
 With `providers` instead of `provider`, a select left of the input lets the user pick the provider to search with, or search all of them at once. In that case every suggestion shows the name of its provider. Picking another provider searches the typed text again.
+
 
 
 ```js
@@ -252,6 +263,7 @@ The labels are only shown to the user, so they can be in any language. When one 
 For the same number from each provider, set `maxSuggestions` to a multiple of the number of providers:
 
 
+
 ```js
 const searchControl = new SearchControl({
   providers: [
@@ -268,6 +280,7 @@ A provider with fewer results leaves its turns to the others. With a single prov
 ### Falling back to another provider
 
 `fallback` searches the next provider in the list when the selected one fails (`'error'`), or also when it finds nothing (`'empty'`). With the select hidden, the user sees a single search box that keeps working when the first provider is down:
+
 
 
 ```js
@@ -302,6 +315,7 @@ map.on('geosearch/providerchange', ({ provider }) => {
 Results with bounds (most OpenStreetMap results) are fitted into the map, results without bounds are shown at `zoomLevel`. `zoomToBounds: false` shows every result at `zoomLevel`, `fitBoundsOptions` goes to Leaflet's `fitBounds`.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -315,6 +329,7 @@ const searchControl = new SearchControl({
 `flyTo: true` flies to the result with Leaflet's `flyTo` and `flyToBounds` instead of jumping there. An object is passed to them, so `{ duration: 1.5 }` sets how long the flight takes. The zoom options above still apply, and `animateZoom: false` turns the animation off for both.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -325,6 +340,7 @@ const searchControl = new SearchControl({
 ## Address of a dragged marker
 
 With a draggable marker and `reverseOnDragEnd: true`, dropping the marker looks up the address at its new position. The provider that found the result is asked, so it has to support [reverse geocoding](/usage.md#reverse-geocoding). The popup shows the new address, and with `keepResult` the input does too. Drag the marker after a search:
+
 
 
 ```js
@@ -345,6 +361,7 @@ map.on('geosearch/marker/reverse', ({ location }) => {
 With the control in a bottom corner of the map, the result list would open below the input, outside the map. `resultListPosition: 'above'` opens it above the input, `'auto'` does so when `position` is `bottomleft` or `bottomright`, for the button style. The bar is always at the top, so it keeps the list below. The default is `'below'`.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -357,6 +374,7 @@ const searchControl = new SearchControl({
 ## Popup
 
 The marker of a result gets a popup with its label. `popupOptions` goes to Leaflet's `bindPopup`, `popupFormat` sets the content and `showPopup` opens it right away:
+
 
 
 ```js
@@ -373,6 +391,7 @@ When the control moves the map to the result (`updateMap`), the popup opens righ
 `markerPopup: false` leaves the popup out, for example for a draggable marker that you handle yourself:
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -384,6 +403,7 @@ const searchControl = new SearchControl({
 ## Theme
 
 `theme: 'dark'` gives the control dark colors, `'auto'` follows the color scheme of the system. The default `'light'` and `'dark'` stay the same whatever the system uses.
+
 
 
 ```js
@@ -412,6 +432,7 @@ The variables are `--geosearch-background`, `--geosearch-text`, `--geosearch-str
 `searchIcon` replaces the magnifying glass of the search button with your own html, like an svg. With `currentColor` it follows the theme. It is put into the page as html, so only pass markup you wrote yourself. `resetButton` is the text of the button that clears the search (`×` by default), and is always set as text.
 
 
+
 ```js
 const searchControl = new SearchControl({
   provider: new OpenStreetMapProvider(),
@@ -432,11 +453,11 @@ The labels come from the provider, and the control can't know what a provider se
 
 Some options are put into the page as html, on purpose:
 
-| Option                                       | Put in as                                        |
-| -------------------------------------------- | ------------------------------------------------ |
-| `resultFormat`, `popupFormat`                | html: escape the parts that come from the result |
-| `notFoundMessage` (also through `setLabels`) | html                                             |
-| `searchIcon`                                 | html                                             |
+| Option | Put in as |
+| - | - |
+| `resultFormat`, `popupFormat` | html: escape the parts that come from the result |
+| `notFoundMessage` (also through `setLabels`) | html |
+| `searchIcon` | html |
 
 Only pass markup you wrote yourself to these, never text from users or from a provider without escaping it. `escapeHtml` is exported for that, also from `leaflet-geosearch/providers`:
 
@@ -455,13 +476,13 @@ API keys used in the browser can always be seen. Restrict them to your domain in
 
 ## Methods
 
-| Method                                                                                                  | What it does                                                                                       |
-| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `open()`, `close()`                                                                                     | Opens or closes the search box (`button` style). `close` also clears it unless `keepResult` is on. |
-| `reset()`                                                                                               | Clears the input, the suggestions and the markers, and drops a running search.                     |
-| `setQuery(text)`                                                                                        | Puts text into the input without searching.                                                        |
-| `setLabels(labels)`                                                                                     | Changes the texts: `searchLabel`, `clearSearchLabel`, `notFoundMessage` and `providerSelectLabel`. |
-| `selectProvider(index)`, `getSelectedProvider()`, `getProviders()`, `setProviderSelectVisible(visible)` | See [Multiple providers](#multiple-providers).                                                     |
+| Method | What it does |
+| - | - |
+| `open()`, `close()` | Opens or closes the search box (`button` style). `close` also clears it unless `keepResult` is on. |
+| `reset()` | Clears the input, the suggestions and the markers, and drops a running search. |
+| `setQuery(text)` | Puts text into the input without searching. |
+| `setLabels(labels)` | Changes the texts: `searchLabel`, `clearSearchLabel`, `notFoundMessage` and `providerSelectLabel`. |
+| `selectProvider(index)`, `getSelectedProvider()`, `getProviders()`, `setProviderSelectVisible(visible)` | See [Multiple providers](#multiple-providers). |
 
 For example, a map in a dialog that should start empty each time, with texts from your translations:
 
@@ -482,8 +503,8 @@ i18n.on('languageChanged', () => {
 ## Options
 
 | Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `provider` or `providers` * | `Provider` or `{ label, provider }[]` |  | One of the two: the provider to search with, or several to choose from ([see above](#multiple-providers)). |
+| - | - | - | - |
+| `provider` or `providers` * | `Provider` or `{ label, provider }[]` | | One of the two: the provider to search with, or several to choose from ([see above](#multiple-providers)). |
 | `showProviderSelect` | `boolean` | `true` | Show the provider select (with more than one provider). |
 | `allProvidersLabel` | `string \| false` | `'All'` | The select option that searches all providers. `false` leaves it out. |
 | `providerSelectLabel` | `string` | `'Search with'` | Accessible name of the provider select. |
@@ -529,14 +550,14 @@ i18n.on('languageChanged', () => {
 
 ## Events
 
-| Event                          | Payload                                         | When                                                            |
-| ------------------------------ | ----------------------------------------------- | --------------------------------------------------------------- |
-| `geosearch/beforeshowlocation` | `{ location, query, provider, preventDefault }` | A result is about to be shown.                                  |
-| `geosearch/showlocation`       | `{ location, marker, provider }`                | A result is shown on the map.                                   |
-| `geosearch/marker/dragend`     | `{ location, event }`                           | A draggable result marker was moved.                            |
-| `geosearch/marker/reverse`     | `{ location, marker, provider }`                | The address of a dropped marker was found (`reverseOnDragEnd`). |
-| `geosearch/error`              | `{ error, query, source, provider }`            | A search failed. `source` is `'autocomplete'` or `'submit'`.    |
-| `geosearch/providerchange`     | `{ provider, providers }`                       | Another provider was picked, by the user or `selectProvider`.   |
+| Event | Payload | When |
+| - | - | - |
+| `geosearch/beforeshowlocation` | `{ location, query, provider, preventDefault }` | A result is about to be shown. |
+| `geosearch/showlocation` | `{ location, marker, provider }` | A result is shown on the map. |
+| `geosearch/marker/dragend` | `{ location, event }` | A draggable result marker was moved. |
+| `geosearch/marker/reverse` | `{ location, marker, provider }` | The address of a dropped marker was found (`reverseOnDragEnd`). |
+| `geosearch/error` | `{ error, query, source, provider }` | A search failed. `source` is `'autocomplete'` or `'submit'`. |
+| `geosearch/providerchange` | `{ provider, providers }` | Another provider was picked, by the user or `selectProvider`. |
 
 ### geosearch/beforeshowlocation
 
@@ -708,6 +729,7 @@ url: /providers/amap.md
 For more options and configurations, see the [AMap developer docs][2].
 
 
+
 ```js
 import { AMapProvider } from 'leaflet-geosearch';
 
@@ -744,6 +766,7 @@ url: /providers/bing.md
 
 **note**: Bing services require an API key. [Obtain here][1].
 For more options and configurations, see the [Microsoft developer docs][2].
+
 
 
 ```js
@@ -863,6 +886,7 @@ url: /providers/esri.md
 For more options and configurations, see the [ArcGIS developer docs][1].
 
 
+
 ```js
 import { EsriProvider } from 'leaflet-geosearch';
 
@@ -908,6 +932,7 @@ const provider = new EsriProvider<EsriCandidate>({
 With `suggest: true`, the suggestions in the list come from the `suggest` operation, which is made for search as you type and also finds partial words. A suggestion has no coordinates yet. The picked one is looked up with `findAddressCandidates` and its `magicKey`, so a search costs one extra request when it's picked, not one per key press. Enter on typed text looks up the first suggestion.
 
 
+
 ```js
 const provider = new EsriProvider({
   suggest: true,
@@ -942,6 +967,7 @@ url: /providers/geoapifr.md
 # GeoApiFr Provider
 
 For more options and configurations, see the [Geo Api FR][1].
+
 
 
 ```js
@@ -997,6 +1023,7 @@ url: /providers/geoapify.md
 For more options and configurations, see the [Geoapify developer docs][2].
 
 
+
 ```js
 import { GeoapifyProvider } from 'leaflet-geosearch';
 
@@ -1036,6 +1063,7 @@ Geocode Earth is a hosted version of Pelias run by the core maintainers of the F
 **note**: Geocode Earth services require an API key, grab a [free trial key][1] from their website.
 
 For more options and configurations, see the [documentation][2].
+
 
 
 ```js
@@ -1103,6 +1131,7 @@ url: /providers/google.md
 **note**: Google services require an API key enabled for _both_ the **Geocoding API** and
 the **Maps JavaScript API** (more on key configuration below). [Obtain here][1]. For more options and configurations,
 see the [Google Maps developer docs][2].
+
 
 
 ```js
@@ -1173,6 +1202,7 @@ url: /providers/here.md
 For more options and configurations, see the [Here developer docs][2].
 
 
+
 ```js
 import { HereProvider } from 'leaflet-geosearch';
 
@@ -1214,6 +1244,7 @@ and rename your references accordingly.**
 
 **note**: Google services require an API key. [Obtain here][1].
 For more options and configurations, see the [Google Maps developer docs][2].
+
 
 
 ```js
@@ -1274,6 +1305,7 @@ url: /providers/locationiq.md
 For more options and configurations, see the [LocationIQ developer docs][2].
 
 
+
 ```js
 import { LocationIQProvider } from 'leaflet-geosearch';
 
@@ -1312,6 +1344,7 @@ url: /providers/mapbox.md
 For more options and configurations, see the [MapBox developer docs on the Search API][2].
 
 
+
 ```js
 import { MapBoxProvider } from 'leaflet-geosearch';
 
@@ -1347,6 +1380,7 @@ url: /providers/mapricot.md
 # Mapricot Provider
 
 [Mapricot](https://mapricot.com) provides address and place search, autocomplete, and reverse geocoding on open data. [Create an API key](https://mapricot.com/docs/api-keys/) with the Geocoding product. For a web page, use a browser key restricted to your site's origins; never embed a server key in client code. The key is sent in the Authorization header, not the URL.
+
 
 
 ```js
@@ -1393,6 +1427,7 @@ url: /providers/opencage.md
 For more options and configurations, see the [OpenCage developer docs][2].
 
 
+
 ```js
 import { OpenCageProvider } from 'leaflet-geosearch';
 
@@ -1430,6 +1465,7 @@ url: /providers/opengeocoding.md
 **note**: OpenGeocoding requires an API key. [Create one][1] in the dashboard. For use in a web page, create a browser key and restrict it to your site's origins. The key is sent in a header, never in the url.
 
 Suggestions while typing come from the autocomplete endpoint and don't count as requests. They have no coordinates, so picking one looks it up by its id, and that counts as one request. Reverse geocoding counts as one request too. See the [API docs][2].
+
 
 
 ```js
@@ -1502,6 +1538,7 @@ url: /providers/openstreetmap.md
 For more options and configurations, see the [OpenStreetMap Nominatim wiki][1].
 
 
+
 ```js
 import { OpenStreetMapProvider } from 'leaflet-geosearch';
 
@@ -1567,6 +1604,7 @@ const provider = new OpenStreetMapProvider({
 Nominatim can leave out results outside an area. With `countrycodes` it only searches the given countries ([ISO 3166-1 alpha-2][4] codes). With `viewbox` and `bounded: 1` it only searches inside a box, given as `west,north,east,south` (longitude, latitude):
 
 
+
 ```js
 // the United States and Canada
 const countries = new OpenStreetMapProvider({
@@ -1600,6 +1638,7 @@ url: /providers/pdoknl.md
 # PdokNl Provider
 
 For more options and configurations, see the [PDOK Locatieserver][1].
+
 
 
 ```js
@@ -1657,6 +1696,7 @@ The [Docker][3] repository provides the quickest path to running your own server
 See the [Pelias documentation][2] for more detailed information about the available endpoints and query parameters.
 
 Looking for a hosted version of Pelias? check out the Geocode Earth provider.
+
 
 
 ```js
@@ -1728,6 +1768,7 @@ url: /providers/photon.md
 The public server at `photon.komoot.io` is free for reasonable use, without guarantees. For heavy traffic, run your own server and point the provider to it with `host`.
 
 
+
 ```js
 import { PhotonProvider } from 'leaflet-geosearch';
 
@@ -1794,14 +1835,13 @@ url: /upgrading/v3.md
 
 ## Dependencies and requirements
 
-| Package or requirement              | 2.x                                      | 3.0                 | What to do                         |
-| ----------------------------------- | ---------------------------------------- | ------------------- | ---------------------------------- |
-| `leaflet`                           | not a dependency, the global `L` is used | `^1.6.0` (optional) | use Leaflet 1.6 or newer           |
-| `lodash.debounce`, `nodent-runtime` | dependencies                             | none, bundled       | nothing                            |
-| TypeScript types                    | not included                             | included            | drop your own declarations, if any |
+| Package or requirement | 2.x | 3.0 | What to do |
+| - | - | - | - |
+| `leaflet` | not a dependency, the global `L` is used | `^1.6.0` (optional) | use Leaflet 1.6 or newer |
+| `lodash.debounce`, `nodent-runtime` | dependencies | none, bundled | nothing |
+| TypeScript types | not included | included | drop your own declarations, if any |
 
 ### Updating the package
-
 
 ```jsonc title="package.json"
 {
@@ -1820,22 +1860,20 @@ import { GeoSearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 
 ## Files in the package
 
-| File                       | 2.x                      | 3.0                        |
-| -------------------------- | ------------------------ | -------------------------- |
-| CommonJS                   | `lib/index.js`           | `dist/geosearch.js`        |
-| ES module                  | none                     | `dist/geosearch.module.js` |
-| Browser build (`<script>`) | `dist/bundle.min.js`     | `dist/geosearch.umd.js`    |
-| Stylesheet                 | `dist/style.css`         | `dist/geosearch.css`       |
-| Stylesheet (source)        | `assets/css/leaflet.css` | `assets/css/leaflet.css`   |
+| File | 2.x | 3.0 |
+| - | - | - |
+| CommonJS | `lib/index.js` | `dist/geosearch.js` |
+| ES module | none | `dist/geosearch.module.js` |
+| Browser build (`<script>`) | `dist/bundle.min.js` | `dist/geosearch.umd.js` |
+| Stylesheet | `dist/style.css` | `dist/geosearch.css` |
+| Stylesheet (source) | `assets/css/leaflet.css` | `assets/css/leaflet.css` |
 
 If you import the stylesheet or load the browser build by path, change the path:
-
 
 ```js
 import 'leaflet-geosearch/dist/style.css'; // [!code --]
 import 'leaflet-geosearch/dist/geosearch.css'; // [!code ++]
 ```
-
 
 ```html
 <script src="https://unpkg.com/leaflet-geosearch@2/dist/bundle.min.js"></script> <!-- [!code --] -->
@@ -1847,7 +1885,6 @@ The browser build still puts everything on `window.GeoSearch`, and Leaflet has t
 ## Suggestions are limited to 5
 
 3.0 shows at most 5 suggestions, 2.x showed every result of the provider. `maxSuggestions` sets the number:
-
 
 ```js title="2.x → 3.0"
 new GeoSearchControl({ provider });
@@ -1864,7 +1901,6 @@ new GeoSearchControl({ provider, maxSuggestions: 10 });
 ## Custom providers
 
 The base class of the providers is exported as `JsonProvider`, `Provider` is gone. `endpoint` gets `{ query, type }` instead of `{ query, protocol }`, and returns the full `https:` url:
-
 
 ```js
 import { Provider } from 'leaflet-geosearch'; // [!code --]
@@ -1908,7 +1944,6 @@ url: /upgrading/v4.md
 
 ## Updating the package
 
-
 ```jsonc title="package.json"
 {
   "dependencies": {
@@ -1923,7 +1958,6 @@ The dependencies, the files in the package and the browser support are the same 
 ## The Algolia provider is removed
 
 `AlgoliaProvider` is no longer exported. Algolia Places stopped answering, so the provider couldn't find anything anyway. Pick another provider, for example OpenStreetMap, which needs no API key:
-
 
 ```js
 import { AlgoliaProvider } from 'leaflet-geosearch'; // [!code --]
@@ -1953,17 +1987,16 @@ url: /upgrading/v5.md
 
 ## Dependencies and requirements
 
-| Package or requirement      | 4.x                  | 5.0                           | What to do                                                        |
-| --------------------------- | -------------------- | ----------------------------- | ----------------------------------------------------------------- |
-| `leaflet`                   | `^1.6.0` (optional)  | `^1.6.0` (optional)           | nothing                                                           |
-| `@googlemaps/js-api-loader` | `^1.16.6` (optional) | `^2.1.3` (optional)           | only if you use `GoogleProvider` and added it yourself, see below |
-| `@types/google.maps`        | not included         | `^3.53.1`                     | nothing, you can drop it if you only added it for us              |
-| TypeScript                  |                      | 4.7 or newer                  | nothing for most projects                                         |
-| Browsers                    | ES2016 (no IE11)     | ES2016 (no IE11)              | nothing                                                           |
-| Server-side rendering       | not supported        | `leaflet-geosearch/providers` | see [Package](#package)                                           |
+| Package or requirement | 4.x | 5.0 | What to do |
+| - | - | - | - |
+| `leaflet` | `^1.6.0` (optional) | `^1.6.0` (optional) | nothing |
+| `@googlemaps/js-api-loader` | `^1.16.6` (optional) | `^2.1.3` (optional) | only if you use `GoogleProvider` and added it yourself, see below |
+| `@types/google.maps` | not included | `^3.53.1` | nothing, you can drop it if you only added it for us |
+| TypeScript | | 4.7 or newer | nothing for most projects |
+| Browsers | ES2016 (no IE11) | ES2016 (no IE11) | nothing |
+| Server-side rendering | not supported | `leaflet-geosearch/providers` | see [Package](#package) |
 
 ### Updating the package
-
 
 ```jsonc title="package.json"
 {
@@ -1977,7 +2010,6 @@ url: /upgrading/v5.md
 ### @googlemaps/js-api-loader 2
 
 `GoogleProvider` loads the Maps JavaScript API with `@googlemaps/js-api-loader`. It's an optional dependency, so npm installs it with leaflet-geosearch. If your own `package.json` lists the 1.x loader too, update it, otherwise npm keeps a second copy for you:
-
 
 ```jsonc title="package.json"
 {
@@ -1994,7 +2026,6 @@ The provider options don't change, see [Google](#google) for the few that are go
 
 The type declarations of `GoogleProvider` refer to the `google.maps` namespace. In 4.x, TypeScript projects without `@types/google.maps` failed to compile (#349). 5.0 installs it with the package. If you only added it for leaflet-geosearch, you can remove it:
 
-
 ```jsonc title="package.json"
 {
   "devDependencies": {
@@ -2010,7 +2041,6 @@ The types are checked with TypeScript 4.7 to 5.9, with `moduleResolution` set to
 ## Labels are escaped
 
 The default `resultFormat` and `popupFormat` escape the label, since it comes from the provider and the control can't know what it sends.
-
 
 ```js title="4.x → 5.0"
 new GeoSearchControl({ provider });
@@ -2032,7 +2062,6 @@ new GeoSearchControl({
 
 Picking a suggestion (click, or arrows and enter) shows it right away. Suggestions without coordinates are still searched.
 
-
 ```js title="4.x → 5.0"
 new GeoSearchControl({ provider });
 // type "ams"        → provider.search({ query: 'ams' })
@@ -2051,7 +2080,6 @@ new GeoSearchControl({ provider, requeryOnSelect: true });
 
 With `autoClose` and without `keepResult`, the marker of a picked result was removed right after it was added, so the map moved to a place without a marker. The marker and its popup stay now. The text in the box is still cleared without `keepResult`, and closing the box by hand or pressing escape still removes the marker.
 
-
 ```js title="4.x → 5.0"
 new GeoSearchControl({ provider, autoClose: true });
 // pick "Amsterdam" → the map moves there, without a marker // [!code --]
@@ -2067,7 +2095,6 @@ new GeoSearchControl({ provider, autoClose: true, showMarker: false });
 ## Failed searches fire an event
 
 A failed search (offline, a server error, a blocked request) fires `geosearch/error` on the map, and the control shows its error style until the user types again.
-
 
 ```js title="4.x → 5.0"
 // a failed request ended in an unhandled promise rejection // [!code --]
@@ -2086,7 +2113,6 @@ await control.onSubmit({ query: 'amsterdam' }); // resolves, the event has the e
 
 Autocomplete no longer searches again for the same text (keys like shift or tab), drops answers that come back after a newer search started, and also searches after a paste or on mobile keyboards. Nothing to change in your code. Custom providers get an optional `signal` to cancel outdated requests, ignoring it is fine:
 
-
 ```js title="4.x → 5.0"
 class MyProvider {
   async search({ query }) { // [!code --]
@@ -2101,7 +2127,6 @@ class MyProvider {
 ## Options
 
 Options passed as `undefined` keep their default, and `marker` options are merged with the defaults. Wrapper components often pass every prop, set or not.
-
 
 ```js title="4.x → 5.0"
 new GeoSearchControl({ provider, marker: undefined });
@@ -2122,7 +2147,6 @@ new GeoSearchControl({ provider, marker: { draggable: true } });
 
 `GoogleProvider` uses `@googlemaps/js-api-loader` 2. The option names stay the same (`apiKey`, `version`, `language`, ...). If the page already loaded the Maps JavaScript API, the provider uses it instead of loading it again. `url`, `nonce`, `retries` and `id` don't exist in the new loader, they are ignored with a warning in the console:
 
-
 ```js title="4.x → 5.0"
 new GoogleProvider({
   apiKey: 'KEY',
@@ -2133,7 +2157,6 @@ new GoogleProvider({
 ```
 
 ### Esri
-
 
 ```js title="4.x → 5.0"
 new EsriProvider(); // one suggestion // [!code --]
@@ -2147,7 +2170,6 @@ new EsriProvider({ params: { maxLocations: 1 } });
 ```
 
 ### OpenStreetMap, LocationIQ and CivilDefenseMap
-
 
 ```js title="4.x → 5.0"
 new OpenStreetMapProvider({ params: { format: 'jsonv2' } });
@@ -2163,7 +2185,6 @@ new OpenStreetMapProvider({ params: { format: 'jsonv2' } });
 - `exports` lists the `types` condition first. With `moduleResolution: "bundler"` or `"node16"`, TypeScript found the types only through a fallback before.
 - the bundles keep their names and paths: `dist/geosearch.js`, `geosearch.module.js`, `geosearch.umd.js`, `bundle.min.js` and `geosearch.css`. Direct links like `unpkg.com/leaflet-geosearch/dist/geosearch.umd.js` keep working.
 - new entry `leaflet-geosearch/providers` with the providers only, without Leaflet. Importing the main entry loads Leaflet, which fails on the server ("window is not defined"). On the server the providers need a global `fetch`, which Node.js has since version 18:
-
 
 ```js title="4.x → 5.0"
 // Next.js, Nuxt, ...
@@ -2200,6 +2221,7 @@ There are two ways in which `leaflet-geosearch` can be used. Direct usage, for e
 ## Using the providers directly
 
 All providers can be used without leaflet. You might want to bind them to a form;
+
 
 
 ```js
@@ -2243,6 +2265,7 @@ import { OpenStreetMapProvider } from 'leaflet-geosearch/providers';
 Or add the `GeoSearchControl` to the leaflet map instance, to render a search control on your map;
 
 See [Leaflet Control](/leaflet-control.md) for more info about the the options this control provides.
+
 
 
 ```js

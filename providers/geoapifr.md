@@ -5,6 +5,7 @@
 For more options and configurations, see the [Geo Api FR][1].
 
 
+
 ```js
 import { GeoApiFrProvider } from 'leaflet-geosearch';
 
