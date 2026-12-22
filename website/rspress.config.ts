@@ -24,6 +24,7 @@ const keyNames = [
   'HERE',
   'LOCATIONIQ',
   'MAPBOX',
+  'MAPRICOT_BROWSER',
   'OPENCAGE',
   'OPENGEOCODING',
 ];

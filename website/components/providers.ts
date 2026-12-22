@@ -13,6 +13,7 @@ import {
   LegacyGoogleProvider,
   LocationIQProvider,
   MapBoxProvider,
+  MapricotProvider,
   OpenCageProvider,
   OpenGeocodingProvider,
   OpenStreetMapProvider,
@@ -46,6 +47,8 @@ const providers = {
     new MapBoxProvider({
       params: { access_token: process.env.MAPBOX_API_KEY },
     }),
+  Mapricot: () =>
+    new MapricotProvider({ apiKey: process.env.MAPRICOT_BROWSER_API_KEY }),
   OpenCage: () =>
     new OpenCageProvider({ params: { key: process.env.OPENCAGE_API_KEY } }),
   OpenGeocoding: () =>

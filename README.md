@@ -80,6 +80,7 @@ The control comes with a number of default providers:
 - [Google]
 - [Here]
 - [LocationIQ]
+- [Mapricot]
 - [OpenCage]
 - [OpenGeocoding]
 - [OpenStreetMap]
@@ -180,7 +181,7 @@ use your debugger)
 # Providers
 
 When `OpenStreetMap` does not match your needs; you can also choose to use the
-`Bing`, `Esri`, `Geocode Earth`, `Google`, `Here`, `LocationIQ`, `OpenCage`, `OpenGeocoding`, `Pelias` or `Photon` providers. Most of those providers do however require API
+`Bing`, `Esri`, `Geocode Earth`, `Google`, `Here`, `LocationIQ`, `Mapricot`, `OpenCage`, `OpenGeocoding`, `Pelias` or `Photon` providers. Most of those providers do however require API
 keys. See the documentation pages on the relevant organisations on how to obtain
 these keys.
 
@@ -545,6 +546,7 @@ npm run test:e2e -- --project=chromium-leaflet   # one browser and version
 [google]: https://leaflet-geosearch.meijer.works/providers/google
 [here]: https://leaflet-geosearch.meijer.works/providers/here
 [locationiq]: https://leaflet-geosearch.meijer.works/providers/locationiq
+[mapricot]: https://leaflet-geosearch.meijer.works/providers/mapricot
 [opencage]: https://leaflet-geosearch.meijer.works/providers/opencage
 [opengeocoding]: https://leaflet-geosearch.meijer.works/providers/opengeocoding
 [openstreetmap]: https://leaflet-geosearch.meijer.works/providers/openstreetmap

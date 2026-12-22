@@ -152,6 +152,7 @@ describe('search text in request urls (injection)', () => {
     ['HereProvider', 'q'],
     ['LegacyGoogleProvider', 'address'],
     ['LocationIQProvider', 'q'],
+    ['MapricotProvider', 'q'],
     ['OpenCageProvider', 'q'],
     ['OpenGeocodingProvider', 'text'],
     ['OpenStreetMapProvider', 'q'],

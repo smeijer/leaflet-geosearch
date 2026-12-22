@@ -21,6 +21,7 @@ test('exports', () => {
     'LegacyGoogleProvider',
     'LocationIQProvider',
     'MapBoxProvider',
+    'MapricotProvider',
     'OpenCageProvider',
     'OpenGeocodingProvider',
     'OpenStreetMapProvider',

@@ -14,6 +14,7 @@ export { default as LegacyGoogleProvider } from './providers/legacyGoogleProvide
 export { default as HereProvider } from './providers/hereProvider';
 export { default as LocationIQProvider } from './providers/locationIQProvider';
 export { default as MapBoxProvider } from './providers/mapBoxProvider';
+export { default as MapricotProvider } from './providers/mapricotProvider';
 export { default as OpenCageProvider } from './providers/openCageProvider';
 export { default as OpenGeocodingProvider } from './providers/openGeocodingProvider';
 export { default as OpenStreetMapProvider } from './providers/openStreetMapProvider';
@@ -41,3 +42,8 @@ export type {
   Candidate as EsriCandidate,
   Suggestion as EsriSuggestion,
 } from './providers/esriProvider';
+
+export type {
+  MapricotProviderOptions,
+  MapricotRawResult,
+} from './providers/mapricotProvider';

@@ -11,6 +11,7 @@ declare namespace NodeJS {
     HERE_API_KEY: string;
     LOCATIONIQ_API_KEY: string;
     MAPBOX_API_KEY: string;
+    MAPRICOT_BROWSER_API_KEY: string;
     OPENCAGE_API_KEY: string;
     OPENGEOCODING_API_KEY: string;
   }
