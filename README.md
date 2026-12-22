@@ -80,7 +80,7 @@ The control comes with a number of default providers:
 - [Google]
 - [Here]
 - [LocationIQ]
-- [Mapricot](https://mapricot.com/docs/geocoding/)
+- [Mapricot]
 - [OpenCage]
 - [OpenGeocoding]
 - [OpenStreetMap]
@@ -546,6 +546,7 @@ npm run test:e2e -- --project=chromium-leaflet   # one browser and version
 [google]: https://leaflet-geosearch.meijer.works/providers/google
 [here]: https://leaflet-geosearch.meijer.works/providers/here
 [locationiq]: https://leaflet-geosearch.meijer.works/providers/locationiq
+[mapricot]: https://leaflet-geosearch.meijer.works/providers/mapricot
 [opencage]: https://leaflet-geosearch.meijer.works/providers/opencage
 [opengeocoding]: https://leaflet-geosearch.meijer.works/providers/opengeocoding
 [openstreetmap]: https://leaflet-geosearch.meijer.works/providers/openstreetmap

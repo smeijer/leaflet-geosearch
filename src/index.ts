@@ -42,3 +42,8 @@ export type {
   Candidate as EsriCandidate,
   Suggestion as EsriSuggestion,
 } from './providers/esriProvider';
+
+export type {
+  MapricotProviderOptions,
+  MapricotRawResult,
+} from './providers/mapricotProvider';

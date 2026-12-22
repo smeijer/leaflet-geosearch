@@ -24,6 +24,7 @@ const keyNames = [
   'HERE',
   'LOCATIONIQ',
   'MAPBOX',
+  'MAPRICOT_BROWSER',
   'OPENCAGE',
   'OPENGEOCODING',
 ];
@@ -36,10 +37,6 @@ const define = Object.fromEntries(
       '';
     return [`process.env.${name}_API_KEY`, JSON.stringify(value)];
   }),
-);
-
-define['process.env.MAPRICOT_BROWSER_API_KEY'] = JSON.stringify(
-  process.env.MAPRICOT_BROWSER_API_KEY ?? '',
 );
 
 // the old docs served every page at /page/ (and redirected /page there), so
