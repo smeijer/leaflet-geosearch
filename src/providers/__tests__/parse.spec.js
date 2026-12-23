@@ -126,6 +126,27 @@ describe('provider parse edge cases', () => {
     ]);
   });
 
+  test('OpenStreetMap returns no results on an "Unable to geocode" error', () => {
+    const results = new OpenStreetMapProvider().parse({
+      data: { error: 'Unable to geocode' },
+    });
+
+    expect(results).toEqual([]);
+  });
+
+  test('OpenStreetMap returns null bounds when boundingbox is missing', () => {
+    const [r] = new OpenStreetMapProvider().parse({
+      data: [{ lat: '52.1', lon: '4.3', display_name: 'Den Haag' }],
+    });
+
+    expect(r).toMatchObject({
+      x: 4.3,
+      y: 52.1,
+      label: 'Den Haag',
+      bounds: null,
+    });
+  });
+
   test('OpenStreetMap parses jsonv2 records', () => {
     const [r] = new OpenStreetMapProvider().parse({
       data: [

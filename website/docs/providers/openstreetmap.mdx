@@ -49,6 +49,24 @@ map.addControl(
 );
 ```
 
+## Empty results and missing bounds
+
+A reverse lookup for a position with no place nearby (for example in the
+middle of an ocean) resolves to an empty list, `[]`, rather than rejecting:
+Nominatim answers those with an `Unable to geocode` error, which the provider
+treats as "no match". Other errors, such as a rate-limit response, still
+reject with the provider's error message.
+
+The provider accepts coordinates as numbers or numeric strings. A search
+keeps valid places in their original order and skips malformed records.
+If a non-empty response has no usable places, the request rejects so the
+control can try another provider and avoid caching a failed search.
+
+Check `bounds` before fitting the map. It is `null` when the bounding box
+is missing or invalid. The provider leaves `raw` unchanged. In TypeScript,
+the default server keeps the standard Nominatim types. When you supply
+`searchUrl` or `reverseUrl`, check `raw.boundingbox` before indexing it.
+
 ## Optional parameters
 
 OpenStreetMap Nominatim supports a number of [optional parameters][2]. As the api requires those parameters to be added to the url, they can be added to the `params` key of the provider.
