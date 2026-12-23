@@ -1,3 +1,4 @@
+import { http, HttpResponse } from 'msw';
 import Provider from '../openStreetMapProvider';
 import fixtures from './openstreetmapResponse.json';
 import reverseFixture from './openstreetmapReverseResponse.json';
@@ -57,6 +58,18 @@ describe('OpenStreetMapProvider reverse', () => {
     expect(place.x).toEqual(Number(reverseFixture.lon));
     expect(place.y).toEqual(Number(reverseFixture.lat));
     expect(place.bounds).toBeValidBounds();
+  });
+
+  test('rejects on a 429 JSON error instead of returning no results', async () => {
+    globalThis.server.use(
+      http.all('*', () =>
+        HttpResponse.json({ error: 'Too many requests' }, { status: 429 }),
+      ),
+    );
+
+    await expect(new Provider().search({ query: 'Madurodam' })).rejects.toThrow(
+      'Too many requests',
+    );
   });
 
   test('passes the signal to fetch', async () => {

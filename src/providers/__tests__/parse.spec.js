@@ -126,7 +126,7 @@ describe('provider parse edge cases', () => {
     ]);
   });
 
-  test('OpenStreetMap returns no results on an error response', () => {
+  test('OpenStreetMap returns no results on an "Unable to geocode" error', () => {
     const results = new OpenStreetMapProvider().parse({
       data: { error: 'Unable to geocode' },
     });

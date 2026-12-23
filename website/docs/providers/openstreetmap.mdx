@@ -49,6 +49,17 @@ map.addControl(
 );
 ```
 
+## Empty results and missing bounds
+
+A reverse lookup for a position with no place nearby (for example in the
+middle of an ocean) resolves to an empty list, `[]`, rather than rejecting:
+Nominatim answers those with an `Unable to geocode` error, which the provider
+treats as "no match". Other errors, such as a rate-limit response, still
+reject with the provider's error message.
+
+A result whose response carries no `boundingbox` has `bounds: null` instead
+of a pair of corners, so check `bounds` before using it to fit the map.
+
 ## Optional parameters
 
 OpenStreetMap Nominatim supports a number of [optional parameters][2]. As the api requires those parameters to be added to the url, they can be added to the `params` key of the provider.

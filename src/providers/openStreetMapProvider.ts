@@ -74,9 +74,15 @@ export default class OpenStreetMapProvider extends AbstractProvider<
     const data = response.data as RawResult[] | RawResult | { error?: string };
 
     // Nominatim answers a reverse lookup with no place as
-    // `{ error: 'Unable to geocode' }`, like LocationIQ does
+    // `{ error: 'Unable to geocode' }`, like LocationIQ does. That is an
+    // empty result, not a failure. Any other error (e.g. a 429
+    // 'Too many requests') must reject, so the control can fire
+    // `geosearch/error`, try the next provider and skip caching it.
     if (!Array.isArray(data) && data && 'error' in data && data.error) {
-      return [];
+      if (data.error === 'Unable to geocode') {
+        return [];
+      }
+      throw new Error(data.error);
     }
 
     const records = Array.isArray(data) ? data : [data as RawResult];
