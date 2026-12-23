@@ -1,4 +1,5 @@
 import AbstractProvider, {
+  BoundsTuple,
   ProviderParams,
   EndpointArgument,
   ParseArgument,
@@ -8,18 +9,12 @@ import AbstractProvider, {
   LatLng,
 } from './provider';
 
-export type RequestResult = RawResult[];
-export type NominatimResponse =
-  | RawResult[]
-  | RawResult
-  | { error: string | { code?: number; message: string } };
-
 export interface RawResult {
   place_id: string;
   licence: string;
   osm_type: string;
   osm_id: number;
-  boundingbox?: [string, string, string, string];
+  boundingbox: [string, string, string, string];
   lat: string;
   lon: string;
   display_name: string;
@@ -29,24 +24,43 @@ export interface RawResult {
   icon?: string;
 }
 
+export type RequestResult = RawResult[];
+
+// Custom Nominatim endpoints can omit the box or return numeric coordinates.
+type NominatimPlace = Omit<RawResult, 'boundingbox' | 'lat' | 'lon'> & {
+  boundingbox?: RawResult['boundingbox'];
+  lat: string | number;
+  lon: string | number;
+};
+
+export type NominatimResponse =
+  | NominatimPlace[]
+  | NominatimPlace
+  | { error: string | { code?: number; message: string } };
+
 export type OpenStreetMapProviderOptions = {
   searchUrl?: string;
   reverseUrl?: string;
 } & ProviderOptions;
 
-export default class OpenStreetMapProvider extends AbstractProvider<
-  NominatimResponse,
-  RawResult
-> {
+// Keep the standard server's raw type for callers that only pass params.
+type ResultFor<Options> =
+  Extract<keyof Options, 'searchUrl' | 'reverseUrl'> extends never
+    ? RawResult
+    : NominatimPlace;
+
+export default class OpenStreetMapProvider<
+  Options extends OpenStreetMapProviderOptions = ProviderOptions,
+> extends AbstractProvider<NominatimResponse, ResultFor<Options>> {
   searchUrl: string;
   reverseUrl: string;
 
-  constructor(options: OpenStreetMapProviderOptions = {}) {
+  constructor(options?: OpenStreetMapProviderOptions & Options) {
     super(options);
 
     const host = 'https://nominatim.openstreetmap.org';
-    this.searchUrl = options.searchUrl || `${host}/search`;
-    this.reverseUrl = options.reverseUrl || `${host}/reverse`;
+    this.searchUrl = options?.searchUrl || `${host}/search`;
+    this.reverseUrl = options?.reverseUrl || `${host}/reverse`;
   }
 
   endpoint({ query, type }: EndpointArgument): string {
@@ -74,7 +88,15 @@ export default class OpenStreetMapProvider extends AbstractProvider<
     return { lat, lon: lng };
   }
 
-  parse(response: ParseArgument<NominatimResponse>): SearchResult<RawResult>[] {
+  parse(
+    response: ParseArgument<RawResult | RequestResult>,
+  ): SearchResult<RawResult>[];
+  parse(
+    response: ParseArgument<NominatimResponse>,
+  ): SearchResult<NominatimPlace>[];
+  parse(
+    response: ParseArgument<NominatimResponse>,
+  ): SearchResult<NominatimPlace>[] {
     const data = response.data;
 
     // Nominatim answers a reverse lookup with no place as
@@ -88,47 +110,72 @@ export default class OpenStreetMapProvider extends AbstractProvider<
       typeof data === 'object' &&
       'error' in data
     ) {
-      const message =
-        typeof data.error === 'string'
-          ? data.error
-          : typeof data.error?.message === 'string'
-            ? data.error.message
-            : 'Invalid Nominatim response';
-      if (message === 'Unable to geocode') {
+      const { error } = data;
+      const message = typeof error === 'string' ? error : error?.message;
+      const code = typeof error === 'string' ? undefined : error?.code;
+      if (
+        message === 'Unable to geocode' &&
+        (code === undefined || code === 404)
+      ) {
         return [];
       }
-      throw new Error(message);
+      throw new Error(
+        typeof message === 'string' && message.trim()
+          ? message
+          : 'Invalid Nominatim response',
+      );
     }
 
-    const records = Array.isArray(data) ? data : [data as RawResult];
-    if (
-      records.some(
-        (r) =>
-          !r ||
-          typeof r !== 'object' ||
-          typeof r.lat !== 'string' ||
-          r.lat.trim() === '' ||
-          !Number.isFinite(Number(r.lat)) ||
-          typeof r.lon !== 'string' ||
-          r.lon.trim() === '' ||
-          !Number.isFinite(Number(r.lon)) ||
-          typeof r.display_name !== 'string',
-      )
-    ) {
+    const records = Array.isArray(data) ? data : [data];
+    const results: SearchResult<NominatimPlace>[] = [];
+    for (const record of records) {
+      if (!record || typeof record.display_name !== 'string') {
+        continue;
+      }
+
+      const x = coordinate(record.lon);
+      const y = coordinate(record.lat);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        continue;
+      }
+
+      results.push({
+        x,
+        y,
+        label: record.display_name,
+        bounds: parseBounds(record.boundingbox),
+        raw: record,
+      });
+    }
+
+    // Only a genuinely empty list is a cacheable miss.
+    if (records.length && !results.length) {
       throw new Error('Invalid Nominatim response');
     }
 
-    return records.map((r) => ({
-      x: Number(r.lon),
-      y: Number(r.lat),
-      label: r.display_name,
-      bounds: r.boundingbox
-        ? [
-            [parseFloat(r.boundingbox[0]), parseFloat(r.boundingbox[2])], // s, w
-            [parseFloat(r.boundingbox[1]), parseFloat(r.boundingbox[3])], // n, e
-          ]
-        : null,
-      raw: r,
-    }));
+    return results;
   }
+}
+
+// Some proxies send numbers. Reject values like null, false and whitespace
+// before Number() can turn them into a valid zero.
+function coordinate(value: unknown): number {
+  if (typeof value === 'number') {
+    return value;
+  }
+  return typeof value === 'string' && value.trim() ? Number(value) : NaN;
+}
+
+function parseBounds(box: unknown): BoundsTuple | null {
+  if (!Array.isArray(box) || box.length !== 4) {
+    return null;
+  }
+  const [south, north, west, east] = box.map(coordinate);
+  if (![south, north, west, east].every(Number.isFinite)) {
+    return null;
+  }
+  return [
+    [south, west],
+    [north, east],
+  ];
 }

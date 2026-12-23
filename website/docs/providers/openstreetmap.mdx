@@ -57,8 +57,15 @@ Nominatim answers those with an `Unable to geocode` error, which the provider
 treats as "no match". Other errors, such as a rate-limit response, still
 reject with the provider's error message.
 
-A result whose response carries no `boundingbox` has `bounds: null` instead
-of a pair of corners, so check `bounds` before using it to fit the map.
+The provider accepts coordinates as numbers or numeric strings. A search
+keeps valid places in their original order and skips malformed records.
+If a non-empty response has no usable places, the request rejects so the
+control can try another provider and avoid caching a failed search.
+
+Check `bounds` before fitting the map. It is `null` when the bounding box
+is missing or invalid. The provider leaves `raw` unchanged. In TypeScript,
+the default server keeps the standard Nominatim types. When you supply
+`searchUrl` or `reverseUrl`, check `raw.boundingbox` before indexing it.
 
 ## Optional parameters
 
