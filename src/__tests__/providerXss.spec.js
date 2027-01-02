@@ -2,7 +2,7 @@
 // provider sends, a new or self-hosted one can answer with anything, and a
 // provider url can come from an option. These tests feed the control and the
 // providers html in many forms and check that it only ever shows as text.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import SearchControl from '../SearchControl';
 import * as providers from '../providers/index';
 import { RequestType } from '../providers/provider';
@@ -188,7 +188,7 @@ describe('html payloads in labels', () => {
     );
 
     await fc.assert(
-      fc.asyncProperty(label, async (value) => {
+      fc.property(label, async (value) => {
         const provider = { search: vi.fn(async () => [place(value)]) };
         const { control, input } = setup({ provider, showPopup: true });
 

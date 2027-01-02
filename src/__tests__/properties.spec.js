@@ -1,6 +1,6 @@
 // property-based tests: fast-check generates many inputs, also odd ones,
 // and shrinks a failing input to the smallest one that still fails
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { escapeHtml } from '../domUtils';
 import OpenStreetMapProvider from '../providers/openStreetMapProvider';
 import { RequestType } from '../providers/provider';
@@ -33,8 +33,8 @@ const text = fc.oneof(
 );
 
 describe('escapeHtml', () => {
-  test('leaves no character that starts a tag or ends an attribute', () => {
-    fc.assert(
+  test('leaves no character that starts a tag or ends an attribute', async () => {
+    await fc.assert(
       fc.property(text, (value) => {
         expect(escapeHtml(value)).not.toMatch(/[<>"']/);
       }),
@@ -42,8 +42,8 @@ describe('escapeHtml', () => {
     );
   });
 
-  test('as html it is the same text and no element', () => {
-    fc.assert(
+  test('as html it is the same text and no element', async () => {
+    await fc.assert(
       fc.property(text, (value) => {
         const div = document.createElement('div');
         div.innerHTML = escapeHtml(value);
@@ -55,8 +55,8 @@ describe('escapeHtml', () => {
     );
   });
 
-  test('in an attribute it stays in that attribute', () => {
-    fc.assert(
+  test('in an attribute it stays in that attribute', async () => {
+    await fc.assert(
       fc.property(text, (value) => {
         const div = document.createElement('div');
         div.innerHTML = `<span title="${escapeHtml(value)}"></span>`;
@@ -71,8 +71,8 @@ describe('escapeHtml', () => {
 });
 
 describe('provider urls', () => {
-  test('the query and the params come back unchanged from the url', () => {
-    fc.assert(
+  test('the query and the params come back unchanged from the url', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ unit: 'grapheme' }),
         fc.dictionary(
