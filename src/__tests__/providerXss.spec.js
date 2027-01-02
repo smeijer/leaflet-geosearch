@@ -264,6 +264,22 @@ describe('every provider, with html in its answer', () => {
     markers.forEach((marker) => expectText(popupAsHtml(marker)));
   });
 
+  test('an error message with html only reaches geosearch/error', async () => {
+    answerRequests({ error: payload });
+    const provider = new providers.OpenStreetMapProvider();
+    const { map, control, input } = setup({ provider });
+    const errors = [];
+    map.on('geosearch/error', (e) => errors.push(e.error.message));
+
+    await type(input, 'den');
+    await control.onSubmit({ query: 'den' });
+
+    expect(errors.length).toBeGreaterThan(0);
+    expect(new Set(errors)).toEqual(new Set([payload]));
+    expect(document.body.innerHTML).not.toContain('onerror');
+    expect(window.__xss).toBeUndefined();
+  });
+
   test('Bing, which answers with a script (JSONP)', async () => {
     const provider = new providers.BingProvider({ params: { key: 'k' } });
     const pending = provider.search({ query: 'den' });

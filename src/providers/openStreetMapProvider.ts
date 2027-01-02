@@ -26,11 +26,15 @@ export interface RawResult {
   icon?: string;
 }
 
-// What a server can really answer: one place for a reverse lookup, or an error
-type NominatimResponse =
-  | RawResult[]
-  | RawResult
-  | { error: string | { code?: number; message: string } };
+type NominatimError = {
+  error: string | { code?: number; message?: string } | null;
+};
+
+// what a server can really answer: one place for a reverse lookup, or an error
+type NominatimResponse = RawResult[] | RawResult | NominatimError;
+
+const NO_MATCH = 'Unable to geocode';
+const INVALID_RESPONSE = 'Invalid Nominatim response';
 
 export type OpenStreetMapProviderOptions = {
   searchUrl?: string;
@@ -80,83 +84,76 @@ export default class OpenStreetMapProvider extends AbstractProvider<
   parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
     const data = response.data as NominatimResponse;
 
-    // Nominatim answers a reverse lookup with no place as
-    // `{ error: 'Unable to geocode' }`, like LocationIQ does. That is an
-    // empty result, not a failure. Any other error (e.g. a 429
-    // 'Too many requests') must reject, so the control can fire
-    // `geosearch/error`, try the next provider and skip caching it.
-    if (
-      !Array.isArray(data) &&
-      data &&
-      typeof data === 'object' &&
-      'error' in data
-    ) {
-      const { error } = data;
-      const message = typeof error === 'string' ? error : error?.message;
-      const code = typeof error === 'string' ? undefined : error?.code;
-      if (
-        message === 'Unable to geocode' &&
-        (code === undefined || code === 404)
-      ) {
+    if (isError(data)) {
+      const { message, code } = readError(data);
+      // a reverse lookup with no place nearby. That is an empty result
+      if (message === NO_MATCH && (code === undefined || code === 404)) {
         return [];
       }
-      throw new Error(
-        typeof message === 'string' && message.trim()
-          ? message
-          : 'Invalid Nominatim response',
-      );
+      // the control shows the error, tries the next provider and caches nothing
+      throw new Error(message || INVALID_RESPONSE);
     }
 
     const records = Array.isArray(data) ? data : [data];
-    const results: SearchResult<RawResult>[] = [];
-    for (const record of records) {
-      if (!record || typeof record.display_name !== 'string') {
-        continue;
-      }
+    const results = records
+      .map(toResult)
+      .filter((result): result is SearchResult<RawResult> => result !== null);
 
-      const x = coordinate(record.lon);
-      const y = coordinate(record.lat);
-      if (!Number.isFinite(x) || !Number.isFinite(y)) {
-        continue;
-      }
-
-      results.push({
-        x,
-        y,
-        label: record.display_name,
-        bounds: parseBounds(record.boundingbox),
-        raw: record,
-      });
-    }
-
-    // Only a genuinely empty list is a cacheable miss.
-    if (records.length && !results.length) {
-      throw new Error('Invalid Nominatim response');
+    if (records.length > 0 && results.length === 0) {
+      throw new Error(INVALID_RESPONSE);
     }
 
     return results;
   }
 }
 
-// Some proxies send numbers. Reject values like null, false and whitespace
-// before Number() can turn them into a valid zero.
-function coordinate(value: unknown): number {
-  if (typeof value === 'number') {
-    return value;
-  }
-  return typeof value === 'string' && value.trim() ? Number(value) : NaN;
+function isError(data: NominatimResponse): data is NominatimError {
+  return !!data && typeof data === 'object' && 'error' in data;
 }
 
-function parseBounds(box: unknown): BoundsTuple | null {
+// the error is a text, or an object with a message and a code
+function readError({ error }: NominatimError): {
+  message: string;
+  code?: number;
+} {
+  const { message, code } =
+    typeof error === 'string' ? { message: error } : (error ?? {});
+
+  return { message: typeof message === 'string' ? message.trim() : '', code };
+}
+
+// null for a record without a name or a position
+function toResult(record: RawResult): SearchResult<RawResult> | null {
+  const x = toNumber(record?.lon);
+  const y = toNumber(record?.lat);
+  const label = record?.display_name;
+
+  if (typeof label !== 'string' || !Number.isFinite(x) || !Number.isFinite(y)) {
+    return null;
+  }
+
+  return { x, y, label, bounds: toBounds(record.boundingbox), raw: record };
+}
+
+// null for a box that is missing or incomplete
+function toBounds(box: unknown): BoundsTuple | null {
   if (!Array.isArray(box) || box.length !== 4) {
     return null;
   }
-  const [south, north, west, east] = box.map(coordinate);
+
+  const [south, north, west, east] = box.map(toNumber);
   if (![south, north, west, east].every(Number.isFinite)) {
     return null;
   }
+
   return [
     [south, west],
     [north, east],
   ];
+}
+
+// servers send numbers or text. Number() alone turns null, false and '' into 0
+function toNumber(value: unknown): number {
+  const isText = typeof value === 'string' && value.trim() !== '';
+  return typeof value === 'number' || isText ? Number(value) : NaN;
 }

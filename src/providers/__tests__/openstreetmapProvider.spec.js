@@ -1,3 +1,4 @@
+import * as fc from 'fast-check';
 import { http, HttpResponse } from 'msw';
 import Provider from '../openStreetMapProvider';
 import fixtures from './openstreetmapResponse.json';
@@ -52,11 +53,108 @@ describe('OpenStreetMapProvider', function () {
     );
   });
 
-  test('an invalid box does not discard a valid point or produce NaN bounds', () => {
-    const raw = { ...fixtures[0], boundingbox: ['52', '53', '', '5'] };
+  test.each([
+    ['0', '0', 0, 0],
+    ['-33.8688', '151.2093', -33.8688, 151.2093],
+    [' 52.1 ', '4.3', 52.1, 4.3],
+    [-90, -180, -90, -180],
+  ])('reads the position %j, %j', (lat, lon, y, x) => {
+    const data = [{ ...fixtures[0], lat, lon }];
+    expect(new Provider().parse({ data })[0]).toMatchObject({ x, y });
+  });
+
+  test('reads a box of strings or numbers as south west, north east', () => {
+    const data = [
+      { ...fixtures[0], boundingbox: ['-1.5', '2', '-3', '4'] },
+      { ...fixtures[0], boundingbox: [-1.5, 2, -3, 4] },
+    ];
+    const bounds = new Provider().parse({ data }).map((r) => r.bounds);
+    const box = [
+      [-1.5, -3],
+      [2, 4],
+    ];
+    expect(bounds).toEqual([box, box]);
+  });
+
+  test.each([
+    [undefined],
+    [null],
+    ['52,53,4,5'],
+    [{ south: 52 }],
+    [[]],
+    [['52', '53', '4']],
+    [['52', '53', '4', '5', '6']],
+    [['52', '53', '', '5']],
+    [['52', '53', null, '5']],
+    [['52', '53', 'west', '5']],
+  ])('keeps the place without bounds when the box is %j', (boundingbox) => {
+    const raw = { ...fixtures[0], boundingbox };
     const [place] = new Provider().parse({ data: [raw] });
-    expect(place.bounds).toBeNull();
+    expect(place).toMatchObject({ x: +raw.lon, y: +raw.lat, bounds: null });
     expect(place.raw).toBe(raw);
+  });
+
+  test.each([
+    [null],
+    ['<html></html>'],
+    [42],
+    [true],
+    [{}],
+    [{ error: null }],
+    [{ error: '' }],
+    [{ error: {} }],
+    [{ error: { code: 500 } }],
+    [{ error: { message: 42 } }],
+  ])('rejects the answer %j', (data) => {
+    expect(() => new Provider().parse({ data })).toThrow(
+      'Invalid Nominatim response',
+    );
+  });
+
+  // whatever a server sends, the map only gets usable positions
+  test('any json gives usable places or a clear error', async () => {
+    const value = fc.oneof(
+      fc.jsonValue(),
+      fc.constantFrom('52.1', 4.3, '', ' ', '1e999', '<b>'),
+    );
+    const place = fc.record(
+      {
+        lat: value,
+        lon: value,
+        display_name: fc.oneof(fc.string(), value),
+        boundingbox: fc.oneof(fc.array(value, { maxLength: 5 }), value),
+      },
+      { requiredKeys: [] },
+    );
+    const answer = fc.oneof(
+      value,
+      place,
+      fc.array(fc.oneof(place, value)),
+      fc.record({ error: value }),
+    );
+
+    await fc.assert(
+      fc.property(answer, (data) => {
+        let results = [];
+        try {
+          results = new Provider().parse({ data });
+        } catch (error) {
+          const fromServer = [data?.error, data?.error?.message]
+            .filter((message) => typeof message === 'string')
+            .map((message) => message.trim());
+          expect(['Invalid Nominatim response', ...fromServer]).toContain(
+            error.message,
+          );
+        }
+
+        for (const { x, y, label, bounds } of results) {
+          expect([x, y].every(Number.isFinite)).toBe(true);
+          expect(typeof label).toBe('string');
+          expect((bounds ?? []).flat().every(Number.isFinite)).toBe(true);
+        }
+      }),
+      { numRuns: 500 },
+    );
   });
 
   test.skip('Can get localized results', async () => {
@@ -167,8 +265,7 @@ describe('OpenStreetMapProvider reverse', () => {
 
     await expect(
       new Provider().reverse({
-        lat: 52.3731,
-        lng: 4.8926,
+        ...{ lat: 52.3731, lng: 4.8926 },
         signal: controller.signal,
       }),
     ).rejects.toThrow();
