@@ -63,9 +63,9 @@ If a non-empty response has no usable places, the request rejects so the
 control can try another provider and avoid caching a failed search.
 
 Check `bounds` before fitting the map. It is `null` when the bounding box
-is missing or invalid. The provider leaves `raw` unchanged. In TypeScript,
-the default server keeps the standard Nominatim types. When you supply
-`searchUrl` or `reverseUrl`, check `raw.boundingbox` before indexing it.
+is missing or invalid. The provider leaves `raw` unchanged. Its TypeScript
+type describes the standard Nominatim answer. If your own server leaves
+fields out, check them before you use them.
 
 ## Optional parameters
 

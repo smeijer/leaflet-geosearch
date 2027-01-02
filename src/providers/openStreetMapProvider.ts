@@ -9,6 +9,8 @@ import AbstractProvider, {
   LatLng,
 } from './provider';
 
+export type RequestResult = RawResult[];
+
 export interface RawResult {
   place_id: string;
   licence: string;
@@ -24,18 +26,10 @@ export interface RawResult {
   icon?: string;
 }
 
-export type RequestResult = RawResult[];
-
-// Custom Nominatim endpoints can omit the box or return numeric coordinates.
-type NominatimPlace = Omit<RawResult, 'boundingbox' | 'lat' | 'lon'> & {
-  boundingbox?: RawResult['boundingbox'];
-  lat: string | number;
-  lon: string | number;
-};
-
-export type NominatimResponse =
-  | NominatimPlace[]
-  | NominatimPlace
+// What a server can really answer: one place for a reverse lookup, or an error
+type NominatimResponse =
+  | RawResult[]
+  | RawResult
   | { error: string | { code?: number; message: string } };
 
 export type OpenStreetMapProviderOptions = {
@@ -43,24 +37,19 @@ export type OpenStreetMapProviderOptions = {
   reverseUrl?: string;
 } & ProviderOptions;
 
-// Keep the standard server's raw type for callers that only pass params.
-type ResultFor<Options> =
-  Extract<keyof Options, 'searchUrl' | 'reverseUrl'> extends never
-    ? RawResult
-    : NominatimPlace;
-
-export default class OpenStreetMapProvider<
-  Options extends OpenStreetMapProviderOptions = ProviderOptions,
-> extends AbstractProvider<NominatimResponse, ResultFor<Options>> {
+export default class OpenStreetMapProvider extends AbstractProvider<
+  RawResult[],
+  RawResult
+> {
   searchUrl: string;
   reverseUrl: string;
 
-  constructor(options?: OpenStreetMapProviderOptions & Options) {
+  constructor(options: OpenStreetMapProviderOptions = {}) {
     super(options);
 
     const host = 'https://nominatim.openstreetmap.org';
-    this.searchUrl = options?.searchUrl || `${host}/search`;
-    this.reverseUrl = options?.reverseUrl || `${host}/reverse`;
+    this.searchUrl = options.searchUrl || `${host}/search`;
+    this.reverseUrl = options.reverseUrl || `${host}/reverse`;
   }
 
   endpoint({ query, type }: EndpointArgument): string {
@@ -88,16 +77,8 @@ export default class OpenStreetMapProvider<
     return { lat, lon: lng };
   }
 
-  parse(
-    response: ParseArgument<RawResult | RequestResult>,
-  ): SearchResult<RawResult>[];
-  parse(
-    response: ParseArgument<NominatimResponse>,
-  ): SearchResult<NominatimPlace>[];
-  parse(
-    response: ParseArgument<NominatimResponse>,
-  ): SearchResult<NominatimPlace>[] {
-    const data = response.data;
+  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    const data = response.data as NominatimResponse;
 
     // Nominatim answers a reverse lookup with no place as
     // `{ error: 'Unable to geocode' }`, like LocationIQ does. That is an
@@ -127,7 +108,7 @@ export default class OpenStreetMapProvider<
     }
 
     const records = Array.isArray(data) ? data : [data];
-    const results: SearchResult<NominatimPlace>[] = [];
+    const results: SearchResult<RawResult>[] = [];
     for (const record of records) {
       if (!record || typeof record.display_name !== 'string') {
         continue;

@@ -1,42 +1,33 @@
-// Compiled by ci:tsc with strict null checks.
+// Compiled by ci:tsc with strict null checks. The types are the same with a
+// custom url, in the options or in a variable, so existing code keeps compiling.
 import { OpenStreetMapProvider } from '../../src';
-import type { RawResult } from '../../src/providers/openStreetMapProvider';
+import type {
+  OpenStreetMapProviderOptions,
+  RawResult,
+} from '../../src/providers/openStreetMapProvider';
+import type { SearchResult } from '../../src/providers/provider';
 
-// The standard Nominatim record has a four-string bounding box.
-declare const raw: RawResult;
-const provider = new OpenStreetMapProvider();
-const [parsed] = provider.parse({ data: [raw] });
-const south: string = parsed.raw.boundingbox[0];
+const options: OpenStreetMapProviderOptions = { searchUrl: '/search' };
 
-provider.search({ query: 'Den Haag' }).then(([place]) => {
-  const north: string = place.raw.boundingbox[1];
-  return [south, north];
-});
+const providers: OpenStreetMapProvider[] = [
+  new OpenStreetMapProvider(),
+  new OpenStreetMapProvider({ params: { format: 'jsonv2' } }),
+  new OpenStreetMapProvider({ searchUrl: '/search' }),
+  new OpenStreetMapProvider({ reverseUrl: '/reverse' }),
+  new OpenStreetMapProvider(options),
+];
 
-new OpenStreetMapProvider({ params: { format: 'jsonv2' } })
-  .reverse({ lat: 52, lng: 4 })
-  .then(([place]) => {
-    const box: RawResult['boundingbox'] = place.raw.boundingbox;
-    return box;
+for (const provider of providers) {
+  provider.search({ query: 'Den Haag' }).then(([place]) => {
+    const south: string = place.raw.boundingbox[0];
+    return south;
   });
+  provider.reverse({ lat: 52, lng: 4 }).then(([place]) => place.raw.lon.trim());
+}
 
-// A custom endpoint can send numbers and omit the box.
-const custom = new OpenStreetMapProvider({ reverseUrl: '/reverse' });
-custom.reverse({ lat: 0, lng: 4 }).then(([place]) => {
-  const lat: string | number = place.raw.lat;
-  const west: string | undefined = place.raw.boundingbox?.[2];
-  // @ts-expect-error a custom response need not include a box
-  const required: string = place.raw.boundingbox[2];
-  return [lat, west, required];
-});
+declare const raw: RawResult;
+const parsed: SearchResult<RawResult>[] = providers[0].parse({ data: [raw] });
 
-const { boundingbox, ...rest } = raw;
-provider.parse({
-  data: [
-    { ...rest, lat: 0, lon: 4 },
-    { ...rest, boundingbox },
-  ],
-});
-provider.parse({
-  data: { error: { code: 429, message: 'Too many requests' } },
-});
+// the box can be missing, so bounds has to be checked
+// @ts-expect-error bounds can be null
+export const corner = parsed[0].bounds[0];
