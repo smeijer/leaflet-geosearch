@@ -5,15 +5,15 @@
 <title>Upgrading from 3.x to 4.0 - Leaflet GeoSearch</title>
 <link rel="preconnect" href="https://tile.openstreetmap.org">
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
-<link href="/static/css/styles.9a3bfb2d68.css" rel="stylesheet">
+<link href="/static/css/styles.cbcc22b78f.css" rel="stylesheet">
 <link rel="preload" href="/static/js/async/route-363d01a39540.b1551c077d.js" as="script">
-<script defer src="/static/js/styles.1b13bfbb3f.js"></script>
+<script defer src="/static/js/styles.caed2fd598.js"></script>
 <script defer src="/static/js/lib-react.33157b511f.js"></script>
-<script defer src="/static/js/lib-router.8022a03aa2.js"></script>
-<script defer src="/static/js/n.68f09d28a5.js"></script>
-<script defer src="/static/js/index.ffff500240.js"></script>
+<script defer src="/static/js/lib-router.a6f008f2a3.js"></script>
+<script defer src="/static/js/n.7b288bb2b8.js"></script>
+<script defer src="/static/js/index.e67fbb14b5.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Rspress v2.2.0">
+<meta name="generator" content="Rspress v2.2.1">
 <link rel="alternate" type="text/markdown" href="/upgrading/v4.md">
 <link rel="describedby" href="/llms.txt">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
 <p>4.0 has one breaking change: the Algolia provider is removed, because Algolia shut down Algolia Places. Everything else works the same as in 3.11. If you go further to 5.x, read <a href="/upgrading/v5" class="rp-link">4.x to 5.0</a> next.</p>
 <h2 class="rp-toc-include" id="updating-the-package"><a href="#updating-the-package" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Updating the package</h2>
 <!-- -->
-<div class="rp-codeblock language-jsonc"><div class="rp-codeblock__title"><span>package.json</span></div><div class="rp-codeblock__content rp-codeblock__content--wrap-code"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables has-diff" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="jsonc" data-title="package.json"><code><span class="line"><span style="color:var(--shiki-foreground)">{</span></span>
+<div class="rp-codeblock language-jsonc"><div class="rp-codeblock__title"><span class="rp-codeblock__title-text">package.json</span></div><div class="rp-codeblock__content rp-codeblock__content--wrap-code"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables has-diff" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="jsonc" data-title="package.json"><code><span class="line"><span style="color:var(--shiki-foreground)">{</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">  &quot;dependencies&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line diff remove"><span style="color:var(--shiki-token-keyword)">    &quot;leaflet-geosearch&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;^3.11.1&quot;</span></span>
 <span class="line diff add"><span style="color:var(--shiki-token-string-expression)">    &quot;leaflet-geosearch&quot;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&quot;^4.0.0&quot;</span></span>
