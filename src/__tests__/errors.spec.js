@@ -42,6 +42,83 @@ describe('failed searches', () => {
     expect(control.markers.getLayers()).toHaveLength(0);
   });
 
+  test('a 429 from Nominatim fires geosearch/error and tries the next provider', async () => {
+    let requests = 0;
+    globalThis.server.use(
+      http.get('https://nominatim.openstreetmap.org/search', () => {
+        requests += 1;
+        return HttpResponse.json(
+          { error: 'Too many requests' },
+          { status: 429 },
+        );
+      }),
+    );
+    const place = { x: 4.3, y: 52.1, label: 'Den Haag', bounds: null, raw: {} };
+    const { map, control, errors } = setup(undefined, {
+      providers: [
+        { label: 'OpenStreetMap', provider: new OpenStreetMapProvider() },
+        { label: 'Next', provider: { search: async () => [place] } },
+      ],
+      fallback: 'error',
+      autoComplete: false,
+      updateMap: false,
+    });
+    const shown = [];
+    map.on('geosearch/showlocation', (e) => shown.push(e.location.label));
+    control.selectProvider(0);
+
+    await control.onSubmit({ query: 'den' });
+
+    expect(requests).toBe(1);
+    expect(errors.map((e) => e.error.message)).toEqual(['Too many requests']);
+    expect(shown).toEqual(['Den Haag']);
+  });
+
+  test('no match at Nominatim is not an error', async () => {
+    globalThis.server.use(
+      http.get('https://nominatim.openstreetmap.org/search', () =>
+        HttpResponse.json({ error: 'Unable to geocode' }),
+      ),
+    );
+    const { control, errors } = setup(new OpenStreetMapProvider());
+
+    await control.onSubmit({ query: 'den' });
+
+    expect(errors).toEqual([]);
+    expect(control.markers.getLayers()).toHaveLength(0);
+  });
+
+  test('retries a malformed Nominatim response and caches the successful retry', async () => {
+    const requests = [];
+    const place = { lat: '52.1', lon: '4.3', display_name: 'Den Haag' };
+    globalThis.server.use(
+      http.get('https://nominatim.openstreetmap.org/search', ({ request }) => {
+        requests.push(new URL(request.url).searchParams.get('q'));
+        return HttpResponse.json(
+          requests.length === 1 ? { message: 'proxy failure' } : [place],
+        );
+      }),
+    );
+    const { map, control, errors } = setup(new OpenStreetMapProvider(), {
+      cacheSize: 10,
+      autoComplete: false,
+      updateMap: false,
+    });
+    const shown = [];
+    map.on('geosearch/showlocation', (e) => shown.push(e.location.label));
+
+    await control.onSubmit({ query: 'den' });
+    expect(errors).toHaveLength(1);
+    expect(errors[0].error.message).toBe('Invalid Nominatim response');
+    expect(shown).toEqual([]);
+
+    await control.onSubmit({ query: 'den' });
+    await control.onSubmit({ query: 'den' });
+    expect(requests).toEqual(['den', 'den']);
+    expect(shown).toEqual(['Den Haag', 'Den Haag']);
+    expect(errors).toHaveLength(1);
+  });
+
   test('a failed second search of a first result without coordinates fires geosearch/error', async () => {
     const error = new Error('retrieve failed');
     const partial = { label: 'Amsterdam', x: NaN, y: NaN, bounds: null };
