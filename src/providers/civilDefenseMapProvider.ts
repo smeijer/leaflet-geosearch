@@ -10,7 +10,7 @@ export type {
 
 const host = 'https://civildefense.fit.vutbr.cz';
 
-// CivilDefenseMap runs Nominatim, its answers and errors have the same format
+// Not a Nominatim server, but /search answers in the same format
 export default class CivilDefenseMapProvider extends OpenStreetMapProvider {
   constructor(options: OpenStreetMapProviderOptions = {}) {
     super({

@@ -37,7 +37,7 @@ const parsed: SearchResult<RawResult>[] = providers[0].parse({ data: [raw] });
 // @ts-expect-error bounds can be null
 export const corner = parsed[0].bounds[0];
 
-// CivilDefenseMap runs Nominatim, its module exports the same types
+// CivilDefenseMap uses the OpenStreetMap provider, its module exports the same types
 export const civilDefenseMapOptions: CivilDefenseMapOptions = options;
 export const civilDefenseMapAnswer: CivilDefenseMapAnswer = [raw];
 export const civilDefenseMapResult: CivilDefenseMapResult = raw;

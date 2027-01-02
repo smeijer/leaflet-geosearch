@@ -2,7 +2,7 @@ import OpenStreetMapProvider, {
   OpenStreetMapProviderOptions,
 } from './openStreetMapProvider';
 
-// LocationIQ runs Nominatim, its answers and errors have the same format
+// The API of LocationIQ is compatible with Nominatim, so the same parser works
 export default class LocationIQProvider extends OpenStreetMapProvider {
   constructor(options: OpenStreetMapProviderOptions) {
     super({
