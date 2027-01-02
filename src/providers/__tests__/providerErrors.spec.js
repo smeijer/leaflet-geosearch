@@ -33,6 +33,12 @@ const errors = [
     'INVALID_USER_KEY',
   ],
   [
+    'AMapProvider',
+    200,
+    { status: '0', info: 'SERVICE_ERROR', infocode: '32000' },
+    'SERVICE_ERROR',
+  ],
+  [
     'BingProvider',
     401,
     { statusCode: 401, statusDescription: 'Unauthorized', resourceSets: [] },

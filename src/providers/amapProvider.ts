@@ -42,9 +42,9 @@ export default class AMapProvider extends AbstractProvider<
   }
 
   parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    // status 0 is an error, like an invalid key. The codes that start with 3
-    // are also the answer to an address AMap can't find
-    if (String(data.status) === '0' && !data.infocode?.startsWith('3')) {
+    // status 0 is an error, like an invalid key. Only 30001 is also the answer
+    // to an address AMap can't find
+    if (String(data.status) === '0' && data.infocode !== '30001') {
       throw answerError(data.info);
     }
 
