@@ -13,7 +13,7 @@
 [![semantic-release](https://img.shields.io/badge/semantic--release-e10079?style=flat-square&logo=semantic-release)](https://github.com/semantic-release/semantic-release)
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-68-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-69-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 **Demo and Docs: [leaflet-geosearch](https://leaflet-geosearch.meijer.works)**
@@ -653,6 +653,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/frees0l0"><img src="https://avatars.githubusercontent.com/u/69469354?v=4&size=100" width="100px" height="100px" alt="frees0l0"/><br /><sub><b>frees0l0</b></sub></a><br /><a href="https://github.com/smeijer/leaflet-geosearch/commits?author=frees0l0" title="Code">💻</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=frees0l0" title="Documentation">📖</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=frees0l0" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/CarolineVantim"><img src="https://avatars.githubusercontent.com/u/82098788?v=4&size=100" width="100px" height="100px" alt="Caroline Batista Vantim"/><br /><sub><b>Caroline Batista Vantim</b></sub></a><br /><a href="https://github.com/smeijer/leaflet-geosearch/commits?author=CarolineVantim" title="Code">💻</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=CarolineVantim" title="Documentation">📖</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=CarolineVantim" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/bradsimantel"><img src="https://avatars.githubusercontent.com/u/3302817?v=4&size=100" width="100px" height="100px" alt="Brad Simantel"/><br /><sub><b>Brad Simantel</b></sub></a><br /><a href="https://github.com/smeijer/leaflet-geosearch/commits?author=bradsimantel" title="Code">💻</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=bradsimantel" title="Documentation">📖</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=bradsimantel" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/baimocn"><img src="https://avatars.githubusercontent.com/u/268815273?v=4&size=100" width="100px" height="100px" alt="baimo"/><br /><sub><b>baimo</b></sub></a><br /><a href="https://github.com/smeijer/leaflet-geosearch/commits?author=baimocn" title="Code">💻</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=baimocn" title="Documentation">📖</a> <a href="https://github.com/smeijer/leaflet-geosearch/commits?author=baimocn" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>
