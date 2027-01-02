@@ -69,6 +69,7 @@ A new provider needs:
 
 - the provider in `src/providers/`, exported from `src/providers/index.ts` and `src/index.ts`
 - a test with a recorded response of the real service in `src/providers/__tests__/`
+- its answer to an invalid key and to a query without results in `src/providers/__tests__/providerErrors.spec.js`. An error must reject, only no results give `[]`
 - a docs page in `website/docs/providers/`, an entry in its `_meta.json` and in `website/components/providers.ts` for the demo
 - a line in the provider list of the README
 

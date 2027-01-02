@@ -4,11 +4,13 @@ import AbstractProvider, {
   ParseArgument,
   SearchResult,
 } from './provider';
+import { answerError } from '../lib/answers';
 
 export type RequestResult = {
   status: number;
   count: number;
   info: string;
+  infocode?: string;
   geocodes: RawResult[];
 };
 
@@ -39,10 +41,14 @@ export default class AMapProvider extends AbstractProvider<
     return this.getUrl(this.searchUrl, params);
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    const records = response.data.geocodes ?? [];
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    // status 0 is an error, like an invalid key. The codes that start with 3
+    // are also the answer to an address AMap can't find
+    if (String(data.status) === '0' && !data.infocode?.startsWith('3')) {
+      throw answerError(data.info);
+    }
 
-    return records.map((r) => ({
+    return (data.geocodes ?? []).map((r) => ({
       x: Number(r.location.substring(0, r.location.indexOf(','))),
       y: Number(r.location.substring(r.location.indexOf(',') + 1)),
       label: r.formatted_address,

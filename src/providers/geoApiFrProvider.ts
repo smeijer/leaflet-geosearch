@@ -7,6 +7,7 @@ import AbstractProvider, {
   LatLng,
   ProviderParams,
 } from './provider';
+import { placesOrError } from '../lib/answers';
 
 export interface RequestResult {
   features: RawResult[];
@@ -16,6 +17,8 @@ export interface RequestResult {
   licence: string;
   query: string;
   limit: string;
+  /** only in an error */
+  message?: string;
 }
 
 export interface RawResult {
@@ -78,8 +81,8 @@ export default class GeoApiFrProvider extends AbstractProvider<
     return { lat, lon: lng };
   }
 
-  parse(result: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    return result.data.features.map((r) => ({
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    return placesOrError(data.features, data.message).map((r) => ({
       x: r.geometry.coordinates[0],
       y: r.geometry.coordinates[1],
       label: r.properties.label,

@@ -11,6 +11,7 @@ import AbstractProvider, {
   SearchResult,
   readJson,
 } from './provider';
+import encodeParams from '../lib/encodeParams';
 import requestUrl from '../lib/requestUrl';
 
 interface GeoCoordinates {
@@ -73,7 +74,7 @@ export default class OpenGeocodingProvider extends AbstractProvider<
   // params only go to autocomplete: the other endpoints reject unknown ones
   endpoint({ query, type }: EndpointArgument): string {
     if (type === RequestType.REVERSE) {
-      return `${this.host}/v1/reverse?${encode(query as ProviderParams)}`;
+      return `${this.host}/v1/reverse?${encodeParams(query as ProviderParams)}`;
     }
 
     return this.getUrl(`${this.host}/v1/autocomplete`, {
@@ -98,7 +99,7 @@ export default class OpenGeocodingProvider extends AbstractProvider<
   > {
     const id = data && !Number.isFinite(data.x) && (data.raw as Suggestion).id;
     const url = id
-      ? `${this.host}/v1/retrieve?${encode({ id })}`
+      ? `${this.host}/v1/retrieve?${encodeParams({ id })}`
       : this.endpoint({ query, type: RequestType.SEARCH });
 
     return this.parse({ data: await this.request(url, signal) });
@@ -148,14 +149,6 @@ export default class OpenGeocodingProvider extends AbstractProvider<
       ? [toResult(data.displayName, data.geoCoordinates, data)]
       : [];
   }
-}
-
-function encode(params: ProviderParams): string {
-  return Object.keys(params)
-    .map(
-      (key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`,
-    )
-    .join('&');
 }
 
 function toResult(

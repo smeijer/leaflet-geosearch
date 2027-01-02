@@ -1,89 +1,16 @@
-import AbstractProvider, {
-  ProviderParams,
-  EndpointArgument,
-  ParseArgument,
-  ProviderOptions,
-  RequestType,
-  SearchResult,
-  LatLng,
-} from './provider';
+import OpenStreetMapProvider, {
+  OpenStreetMapProviderOptions,
+} from './openStreetMapProvider';
 
-export type RequestResult = RawResult[];
+const host = 'https://civildefense.fit.vutbr.cz';
 
-export interface RawResult {
-  place_id: string;
-  licence: string;
-  osm_type: string;
-  osm_id: number;
-  boundingbox: [string, string, string, string];
-  lat: string;
-  lon: string;
-  display_name: string;
-  class: string;
-  type: string;
-  importance: number;
-  icon?: string;
-}
-
-export type OpenStreetMapProviderOptions = {
-  searchUrl?: string;
-  reverseUrl?: string;
-} & ProviderOptions;
-
-export default class CivilDefenseMapProvider extends AbstractProvider<
-  RawResult[],
-  RawResult
-> {
-  searchUrl: string;
-  reverseUrl: string;
-
+// CivilDefenseMap runs Nominatim, its answers and errors have the same format
+export default class CivilDefenseMapProvider extends OpenStreetMapProvider {
   constructor(options: OpenStreetMapProviderOptions = {}) {
-    super(options);
-
-    const host = 'https://civildefense.fit.vutbr.cz';
-    this.searchUrl = options.searchUrl || `${host}/search`;
-    this.reverseUrl = options.reverseUrl || `${host}/reverse`;
-  }
-
-  endpoint({ query, type }: EndpointArgument): string {
-    const params: ProviderParams =
-      typeof query === 'string' ? { q: query } : { ...query };
-
-    // json, unless another format (e.g. jsonv2) was asked for
-    if (
-      params.format === undefined &&
-      this.options.params?.format === undefined
-    ) {
-      params.format = 'json';
-    }
-
-    switch (type) {
-      case RequestType.REVERSE:
-        return this.getUrl(this.reverseUrl, params);
-
-      default:
-        return this.getUrl(this.searchUrl, params);
-    }
-  }
-
-  reverseParams({ lat, lng }: LatLng): ProviderParams {
-    return { lat, lon: lng };
-  }
-
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    const records = Array.isArray(response.data)
-      ? response.data
-      : [response.data];
-
-    return records.map((r) => ({
-      x: Number(r.lon),
-      y: Number(r.lat),
-      label: r.display_name,
-      bounds: [
-        [parseFloat(r.boundingbox[0]), parseFloat(r.boundingbox[2])], // s, w
-        [parseFloat(r.boundingbox[1]), parseFloat(r.boundingbox[3])], // n, e
-      ],
-      raw: r,
-    }));
+    super({
+      ...options,
+      searchUrl: options.searchUrl || `${host}/search`,
+      reverseUrl: options.reverseUrl || `${host}/reverse`,
+    });
   }
 }

@@ -7,10 +7,14 @@ import AbstractProvider, {
   LatLng,
   ProviderParams,
 } from './provider';
+import { answerError, placesOrError } from '../lib/answers';
+import bboxToBounds from '../lib/bboxToBounds';
 
 export interface RequestResult {
-  geocoding: object;
+  geocoding: { errors?: string[] };
   features: RawResult[];
+  /** only in an error of Geocode Earth, like an invalid key */
+  results?: { error?: { message?: string } };
 }
 
 export type PeliasProviderOptions = {
@@ -145,26 +149,22 @@ export default class PeliasProvider extends AbstractProvider<
     return { 'point.lat': lat, 'point.lon': lng };
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    return response.data.features.map((feature) => {
-      const res: SearchResult<RawResult> = {
-        x: feature.geometry.coordinates[0],
-        y: feature.geometry.coordinates[1],
-        label: feature.properties.label,
-        bounds: null,
-        raw: feature,
-      };
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    const features = placesOrError(data.features, data.results?.error?.message);
 
-      // bbox values are only available for features derived from non-point geometries
-      // geojson bbox format: [minX, minY, maxX, maxY]
-      if (Array.isArray(feature.bbox) && feature.bbox.length === 4) {
-        res.bounds = [
-          [feature.bbox[1], feature.bbox[0]], // s, w
-          [feature.bbox[3], feature.bbox[2]], // n, e
-        ];
-      }
+    // errors can come with an empty list. With places they are only warnings
+    const [error] = data.geocoding?.errors ?? [];
+    if (error && features.length === 0) {
+      throw answerError(error);
+    }
 
-      return res;
-    });
+    return features.map((feature) => ({
+      x: feature.geometry.coordinates[0],
+      y: feature.geometry.coordinates[1],
+      label: feature.properties.label,
+      // only features that are not a point have a bbox
+      bounds: bboxToBounds(feature.bbox),
+      raw: feature,
+    }));
   }
 }

@@ -210,7 +210,7 @@ describe('html payloads in labels', () => {
 });
 
 // replaces every text in a provider answer with the payload, except numbers
-// (coordinates are strings in some answers)
+// (coordinates are strings in some answers) and the status, which has fixed values
 function poison(value, payload) {
   if (typeof value === 'string') {
     return /^-?\d+(\.\d+)?$/.test(value) ? value : `${value} ${payload}`;
@@ -220,7 +220,10 @@ function poison(value, payload) {
   }
   if (value && typeof value === 'object') {
     return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, poison(item, payload)]),
+      Object.entries(value).map(([key, item]) => [
+        key,
+        key === 'status' ? item : poison(item, payload),
+      ]),
     );
   }
   return value;
@@ -264,21 +267,32 @@ describe('every provider, with html in its answer', () => {
     markers.forEach((marker) => expectText(popupAsHtml(marker)));
   });
 
-  test('an error message with html only reaches geosearch/error', async () => {
-    answerRequests({ error: payload });
-    const provider = new providers.OpenStreetMapProvider();
-    const { map, control, input } = setup({ provider });
-    const errors = [];
-    map.on('geosearch/error', (e) => errors.push(e.error.message));
+  test.each([
+    ['GeocodeEarthProvider', { results: { error: { message: payload } } }],
+    ['HereProvider', { error_description: payload }],
+    ['LegacyGoogleProvider', { status: 'ERROR', error_message: payload }],
+    ['LocationIQProvider', { error: payload }],
+    ['MapBoxProvider', { message: payload }],
+    ['OpenCageProvider', { status: { code: 401, message: payload } }],
+    ['OpenStreetMapProvider', { error: payload }],
+  ])(
+    '%s, html in an error only reaches geosearch/error',
+    async (name, body) => {
+      answerRequests(body);
+      const provider = new providers[name]({ params: { key: 'k' } });
+      const { map, control, input } = setup({ provider });
+      const errors = [];
+      map.on('geosearch/error', (e) => errors.push(e.error.message));
 
-    await type(input, 'den');
-    await control.onSubmit({ query: 'den' });
+      await type(input, 'den');
+      await control.onSubmit({ query: 'den' });
 
-    expect(errors.length).toBeGreaterThan(0);
-    expect(new Set(errors)).toEqual(new Set([payload]));
-    expect(document.body.innerHTML).not.toContain('onerror');
-    expect(window.__xss).toBeUndefined();
-  });
+      expect(errors.length).toBeGreaterThan(0);
+      expect(new Set(errors)).toEqual(new Set([payload]));
+      expect(document.body.innerHTML).not.toContain('onerror');
+      expect(window.__xss).toBeUndefined();
+    },
+  );
 
   test('Bing, which answers with a script (JSONP)', async () => {
     const provider = new providers.BingProvider({ params: { key: 'k' } });

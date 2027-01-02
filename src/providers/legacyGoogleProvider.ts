@@ -4,10 +4,13 @@ import AbstractProvider, {
   ParseArgument,
   SearchResult,
 } from './provider';
+import { answerError, placesOrError } from '../lib/answers';
 
 export interface RequestResult {
   results: RawResult[];
   status: string;
+  /** only in an error */
+  error_message?: string;
 }
 
 export interface RawResult {
@@ -44,8 +47,14 @@ export default class LegacyGoogleProvider extends AbstractProvider<
     return this.getUrl(this.searchUrl, params);
   }
 
-  parse(result: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    return result.data.results.map((r) => ({
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    const { status = 'OK' } = data;
+    // an error, like an invalid key, comes with an empty list
+    if (status !== 'OK' && status !== 'ZERO_RESULTS') {
+      throw answerError(data.error_message || status);
+    }
+
+    return placesOrError(data.results).map((r) => ({
       x: r.geometry.location.lng,
       y: r.geometry.location.lat,
       label: r.formatted_address,

@@ -9,6 +9,8 @@ import AbstractProvider, {
   LatLng,
   ProviderParams,
 } from './provider';
+import { placesOrError } from '../lib/answers';
+import encodeParams from '../lib/encodeParams';
 import requestUrl from '../lib/requestUrl';
 
 interface Doc {
@@ -18,6 +20,8 @@ interface Doc {
 }
 
 export interface RequestResult {
+  /** only in an error */
+  message?: string;
   response: {
     numFound: number;
     start: number;
@@ -84,8 +88,12 @@ export default class PdokNlProvider extends AbstractProvider<
     const params = typeof query === 'string' ? { q: query } : query;
 
     switch (type) {
-      case RequestType.REVERSE:
-        return this.getUrl(this.reverseUrl, params);
+      case RequestType.REVERSE: {
+        // bq ranks suggestions. reverse doesn't know it and answers a 400
+        const all = { ...this.options.params, ...params };
+        delete all.bq;
+        return `${this.reverseUrl}?${encodeParams(all)}`;
+      }
 
       default:
         return this.getUrl(this.searchUrl, params);
@@ -97,7 +105,7 @@ export default class PdokNlProvider extends AbstractProvider<
   }
 
   parse({ data }: ParseArgument<RequestResult>) {
-    return data.response.docs.map((doc) => {
+    return placesOrError(data.response?.docs, data.message).map((doc) => {
       const position = doc.centroide_ll
         .replace(/POINT\(|\)/g, '')
         .trim()
@@ -133,8 +141,8 @@ export default class PdokNlProvider extends AbstractProvider<
       .then((response) => readJson<RequestResult>(response))
       .then((json: RequestResult) => {
         // If there are no results found but there are spellcheck corrections, we search again using the corrected query.
-        if (json.response.numFound < 1) {
-          if (json.spellcheck.collations.length >= 2) {
+        if (json.response?.numFound < 1) {
+          if (json.spellcheck?.collations?.length >= 2) {
             const url = this.endpoint({
               query: json.spellcheck.collations[1].collationQuery,
             });

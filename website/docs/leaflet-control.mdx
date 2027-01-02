@@ -521,6 +521,8 @@ map.on('geosearch/marker/reverse', ({ location, provider }) => {
 
 `error` is what the provider threw, `query` the searched text, `source` `'autocomplete'`, `'submit'` or `'reverse'`, and `provider` the provider that failed. For `'reverse'`, `query` is the position as `"lat,lng"`.
 
+An invalid API key, a rate limit and other errors of a provider fire it too, with the message of the provider. A search that only finds nothing is not an error.
+
 ```js
 map.on('geosearch/error', ({ error, query, source, provider }) => {
   console.log(
