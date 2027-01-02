@@ -8,10 +8,13 @@ import AbstractProvider, {
   SearchResult,
   LatLng,
 } from './provider';
+import { placesOrError } from '../lib/answers';
 
 export interface RequestResult {
   type: 'FeatureCollection';
   features: RawResult[];
+  /** only in an error */
+  message?: string;
 }
 
 export interface RawResult {
@@ -76,8 +79,8 @@ export default class PhotonProvider extends AbstractProvider<
     return { lat, lon: lng };
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    return response.data.features.map((r) => {
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    return placesOrError(data.features, data.message).map((r) => {
       const [x, y] = r.geometry.coordinates;
       const extent = r.properties.extent;
       const bounds: BoundsTuple | null = extent

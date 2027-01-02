@@ -7,9 +7,11 @@ import AbstractProvider, {
   SearchArgument,
   SearchResult,
 } from './provider';
+import { answerError, placesOrError } from '../lib/answers';
 
 export interface RequestResult {
   results: RawResult[];
+  status?: { code: number; message: string };
 }
 
 export interface RawResult {
@@ -96,8 +98,13 @@ export default class OpenCageProvider extends AbstractProvider<
     return this.getUrl(this.searchUrl, params);
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    return response.data.results.map((r) => {
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    // an error, like an invalid key, comes with an empty list
+    if (data.status && data.status.code !== 200) {
+      throw answerError(data.status.message);
+    }
+
+    return placesOrError(data.results).map((r) => {
       let bounds = null;
       if (r.bounds) {
         bounds = [

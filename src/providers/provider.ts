@@ -1,4 +1,5 @@
 import requestUrl from '../lib/requestUrl';
+import encodeParams from '../lib/encodeParams';
 
 export type PointTuple = [number, number];
 export type BoundsTuple = [PointTuple, PointTuple];
@@ -75,12 +76,7 @@ export default abstract class AbstractProvider<
   ): SearchResult<TRawResult>[];
 
   getParamString(params: ProviderParams = {}): string {
-    const set = { ...this.options.params, ...params };
-    return Object.keys(set)
-      .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(set[key])}`,
-      )
-      .join('&');
+    return encodeParams({ ...this.options.params, ...params });
   }
 
   getUrl(url: string, params?: ProviderParams): string {

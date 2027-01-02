@@ -3,6 +3,7 @@ import SearchControl from '../SearchControl';
 import SearchElement from '../SearchElement';
 import { LocationIQProvider, OpenStreetMapProvider } from '../providers/index';
 import randomId from '../../test/randomId';
+import { answerRequests } from '../../test';
 
 function setup(provider, options = {}) {
   const div = document.createElement('div');
@@ -72,6 +73,24 @@ describe('failed searches', () => {
     expect(requests).toBe(1);
     expect(errors.map((e) => e.error.message)).toEqual(['Too many requests']);
     expect(shown).toEqual(['Den Haag']);
+  });
+
+  test('an invalid key fires geosearch/error and is not cached as "no results"', async () => {
+    const urls = answerRequests({ error: 'Invalid key' });
+    const provider = new LocationIQProvider({ params: { key: 'x' } });
+    const { control, errors } = setup(provider, {
+      cacheSize: 10,
+      autoComplete: false,
+    });
+
+    await control.onSubmit({ query: 'den' });
+    await control.onSubmit({ query: 'den' });
+
+    expect(urls).toHaveLength(2);
+    expect(errors.map((e) => e.error.message)).toEqual([
+      'Invalid key',
+      'Invalid key',
+    ]);
   });
 
   test('no match at Nominatim is not an error', async () => {

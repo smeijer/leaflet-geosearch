@@ -5,6 +5,11 @@ import type {
   OpenStreetMapProviderOptions,
   RawResult,
 } from '../../src/providers/openStreetMapProvider';
+import type {
+  OpenStreetMapProviderOptions as CivilDefenseMapOptions,
+  RawResult as CivilDefenseMapResult,
+  RequestResult as CivilDefenseMapAnswer,
+} from '../../src/providers/civilDefenseMapProvider';
 import type { SearchResult } from '../../src/providers/provider';
 
 const options: OpenStreetMapProviderOptions = { searchUrl: '/search' };
@@ -31,3 +36,8 @@ const parsed: SearchResult<RawResult>[] = providers[0].parse({ data: [raw] });
 // the box can be missing, so bounds has to be checked
 // @ts-expect-error bounds can be null
 export const corner = parsed[0].bounds[0];
+
+// CivilDefenseMap uses the OpenStreetMap provider, its module exports the same types
+export const civilDefenseMapOptions: CivilDefenseMapOptions = options;
+export const civilDefenseMapAnswer: CivilDefenseMapAnswer = [raw];
+export const civilDefenseMapResult: CivilDefenseMapResult = raw;

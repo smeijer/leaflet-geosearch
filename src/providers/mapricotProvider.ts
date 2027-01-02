@@ -10,6 +10,7 @@ import type {
   SearchResult,
 } from './provider';
 import requestUrl from '../lib/requestUrl';
+import encodeParams from '../lib/encodeParams';
 
 export interface MapricotRawResult {
   id: string;
@@ -79,13 +80,7 @@ export default class MapricotProvider extends AbstractProvider<
       : this.autocomplete
         ? 'autocomplete'
         : 'search';
-    const search = Object.keys(params)
-      .map(
-        (key) =>
-          `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`,
-      )
-      .join('&');
-    return `${host}/${path}?${search}`;
+    return `${host}/${path}?${encodeParams(params)}`;
   }
 
   reverseParams({ lat, lng }: LatLng): ProviderParams {

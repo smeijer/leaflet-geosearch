@@ -3,11 +3,14 @@ import AbstractProvider, {
   ParseArgument,
   ProviderOptions,
   SearchResult,
-  BoundsTuple,
 } from './provider';
+import { placesOrError } from '../lib/answers';
+import bboxToBounds from '../lib/bboxToBounds';
 
 export type RequestResult = {
   features: RawResult[];
+  /** only in an error */
+  message?: string;
 };
 export interface RawResult {
   center: [string, string];
@@ -41,27 +44,13 @@ export default class MapBoxProvider extends AbstractProvider<
     return this.getUrl(`${this.searchUrl}${text}.json`);
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    const records = Array.isArray(response.data.features)
-      ? response.data.features
-      : [];
-
-    return records.map((r) => {
-      let bounds = null;
-      if (r.bbox) {
-        bounds = [
-          [parseFloat(r.bbox[1]), parseFloat(r.bbox[0])], // s, w
-          [parseFloat(r.bbox[3]), parseFloat(r.bbox[2])], // n, e
-        ] as BoundsTuple;
-      }
-
-      return {
-        x: Number(r.center[0]),
-        y: Number(r.center[1]),
-        label: r.place_name ? r.place_name : r.text,
-        bounds,
-        raw: r,
-      };
-    });
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    return placesOrError(data.features, data.message).map((r) => ({
+      x: Number(r.center[0]),
+      y: Number(r.center[1]),
+      label: r.place_name ? r.place_name : r.text,
+      bounds: bboxToBounds(r.bbox),
+      raw: r,
+    }));
   }
 }

@@ -4,9 +4,13 @@ import AbstractProvider, {
   ParseArgument,
   SearchResult,
 } from './provider';
+import { placesOrError } from '../lib/answers';
 
 export interface RequestResult {
   items: RawResult[];
+  /** only in an error */
+  error_description?: string;
+  title?: string;
 }
 
 export interface RawResult {
@@ -48,8 +52,8 @@ export default class HereProvider extends AbstractProvider<
     return this.getUrl(this.searchUrl, params);
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    return response.data.items
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    return placesOrError(data.items, data.error_description ?? data.title)
       .filter((r) => r.position !== undefined)
       .map((r) => ({
         x: r.position.lng,

@@ -35,9 +35,12 @@ describe('PdokNlProvider reverse', () => {
     expect(`${urls[0].host}${urls[0].pathname}`).toEqual(
       'api.pdok.nl/bzk/locatieserver/search/v3_1/reverse',
     );
-    expect(Object.fromEntries(urls[0].searchParams)).toMatchObject({
+    // reverse answers a 400 to bq, which only ranks suggestions
+    expect(Object.fromEntries(urls[0].searchParams)).toEqual({
       lat: '52.3731',
       lon: '4.8926',
+      fl: 'id,weergavenaam,centroide_ll',
+      rows: '5',
     });
   });
 

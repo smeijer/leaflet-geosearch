@@ -2,7 +2,7 @@ import Provider from '../civilDefenseMapProvider';
 import reverseFixture from './openstreetmapReverseResponse.json';
 import { answerRequests } from '../../../test';
 
-// CivilDefenseMap runs Nominatim, so it answers in the same format
+// The server isn't Nominatim and has no /reverse yet, so this uses a Nominatim answer
 describe('CivilDefenseMapProvider reverse', () => {
   test('asks /reverse with lat and lon', async () => {
     const urls = answerRequests(reverseFixture);

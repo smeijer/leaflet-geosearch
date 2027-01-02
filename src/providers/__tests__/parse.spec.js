@@ -2,7 +2,6 @@ import {
   AMapProvider,
   GeoapifyProvider,
   HereProvider,
-  LocationIQProvider,
   MapBoxProvider,
   OpenCageProvider,
   OpenStreetMapProvider,
@@ -54,18 +53,6 @@ describe('provider parse edge cases', () => {
     });
 
     expect(results.map((r) => r.label)).toEqual(['ok']);
-  });
-
-  test('LocationIQ returns no results on an error response', () => {
-    const results = new LocationIQProvider().parse({
-      data: { error: 'Unable to geocode' },
-    });
-
-    expect(results).toEqual([]);
-  });
-
-  test('MapBox returns no results when features is missing', () => {
-    expect(new MapBoxProvider().parse({ data: {} })).toEqual([]);
   });
 
   test('MapBox falls back to text when place_name is missing', () => {

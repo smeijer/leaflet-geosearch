@@ -8,10 +8,13 @@ import AbstractProvider, {
   SearchResult,
   LatLng,
 } from './provider';
+import { placesOrError } from '../lib/answers';
 
 export type RequestResult = {
   results: RawResult[];
   query: RawQuery[];
+  /** only in an error */
+  message?: string;
 };
 
 export interface RawResult {
@@ -85,11 +88,12 @@ export default class GeoapifyProvider extends AbstractProvider<
     return { lat, lon: lng };
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    const records = Array.isArray(response.data.results)
-      ? response.data.results
-      : [response.data.results];
-    return records.map((r) => {
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    const { results } = data;
+    const isSinglePlace = !!results && !Array.isArray(results);
+    const places = isSinglePlace ? [results as RawResult] : results;
+
+    return placesOrError(places, data.message).map((r) => {
       let bounds = null;
       if (r.bbox) {
         bounds = [

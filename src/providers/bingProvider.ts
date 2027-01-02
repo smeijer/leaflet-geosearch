@@ -6,6 +6,7 @@ import AbstractProvider, {
   SearchResult,
 } from './provider';
 import { createScriptElement } from '../domUtils';
+import { answerError } from '../lib/answers';
 
 export interface RequestResult {
   authenticationResultCode: string;
@@ -61,12 +62,17 @@ export default class BingProvider extends AbstractProvider<
     return this.getUrl(this.searchUrl, params);
   }
 
-  parse(response: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
-    if (response.data.resourceSets.length === 0) {
+  parse({ data }: ParseArgument<RequestResult>): SearchResult<RawResult>[] {
+    const { statusCode = 200, statusDescription, resourceSets } = data;
+    if (statusCode !== 200) {
+      throw answerError(statusDescription);
+    }
+
+    if (resourceSets.length === 0) {
       return [];
     }
 
-    return response.data.resourceSets[0].resources.map((r) => ({
+    return resourceSets[0].resources.map((r) => ({
       x: r.point.coordinates[1],
       y: r.point.coordinates[0],
       label: r.address.formattedAddress,

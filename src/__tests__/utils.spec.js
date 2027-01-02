@@ -1,4 +1,7 @@
+import { answerError, placesOrError } from '../lib/answers';
+import bboxToBounds from '../lib/bboxToBounds';
 import debounce from '../lib/debounce';
+import encodeParams from '../lib/encodeParams';
 import hasShape from '../lib/hasShape';
 import {
   addClassName,
@@ -60,6 +63,66 @@ describe('hasShape', () => {
     expect(hasShape(['a', 'b'], true, { a: 1 })).toBe(false);
     expect(hasShape(['a'], true, { a: 1, b: 2 })).toBe(false);
   });
+});
+
+describe('encodeParams', () => {
+  test.each([
+    [{}, ''],
+    [
+      { q: 'Den Haag', limit: 5, exact: false },
+      'q=Den%20Haag&limit=5&exact=false',
+    ],
+    [{ 'a&b': 'c=d&e#f' }, 'a%26b=c%3Dd%26e%23f'],
+  ])('%j gives "%s"', (params, text) => {
+    expect(encodeParams(params)).toBe(text);
+  });
+});
+
+describe('bboxToBounds', () => {
+  test.each([[[4, 51, 5, 52]], [['4', '51', '5', '52']]])(
+    '%j gives the south west and north east corner',
+    (bbox) => {
+      expect(bboxToBounds(bbox)).toEqual([
+        [51, 4],
+        [52, 5],
+      ]);
+    },
+  );
+
+  test.each([[undefined], [null], ['4,51,5,52'], [[]], [[4, 51, 5]]])(
+    '%j gives no bounds',
+    (bbox) => {
+      expect(bboxToBounds(bbox)).toBeNull();
+    },
+  );
+});
+
+describe('answers', () => {
+  const invalid = 'The provider sent an invalid answer';
+
+  test.each([
+    [' Invalid key ', 'Invalid key'],
+    ['', invalid],
+    ['  ', invalid],
+    [undefined, invalid],
+    [null, invalid],
+    [{ text: 'no' }, invalid],
+  ])('the message %j becomes "%s"', (message, text) => {
+    expect(answerError(message)).toEqual(new Error(text));
+  });
+
+  test('placesOrError returns the list, also an empty one', () => {
+    const places = [{ id: 1 }];
+    expect(placesOrError(places, 'ignored')).toBe(places);
+    expect(placesOrError([], 'ignored')).toEqual([]);
+  });
+
+  test.each([[undefined], [null], [{}], ['places']])(
+    'placesOrError throws the message for %j',
+    (places) => {
+      expect(() => placesOrError(places, 'Invalid key')).toThrow('Invalid key');
+    },
+  );
 });
 
 describe('domUtils', () => {
